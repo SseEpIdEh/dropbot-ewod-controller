@@ -1,0 +1,21 @@
+{
+  "ito_placement_id": "",
+  "volumes_ul": "unknown",
+  "initial_placement_channel": "36",
+  "surface_liquid": "DI water",
+  "lighting": "room light, fixed camera position",
+  "camera_name": "HD Pro Webcam C920 (046d:0892)",
+  "notes": "Single residual droplet from a previous experiment. Initially deposited at 2.5 µL on channel 90, if confirmed. Droplet became visibly smaller over time; evaporation suspected. Current volume unknown. ITO glass installed. Small droplet near the central transport electrodes.",
+  "image_file": "images/20261027T004040_848Z_9ed8f9.png",
+  "captured_utc": "2026-10-27T00:40:40.848804+00:00",
+  "session_id": "S20261026_A",
+  "trial_id": "T01",
+  "ito_glass": "yes",
+  "condition": "single",
+  "droplet_count": 1,
+  "camera_width_px": 1920,
+  "camera_height_px": 1080,
+  "camera_fps_reported": 30,
+  "format": "PNG (unannotated full raw video frame)",
+  "label_status": "unlabeled"
+}
