@@ -227,44 +227,25 @@ document.addEventListener("DOMContentLoaded", () => {
     // =====================================================
 
     async function updateCameraList() {
-
-        if (!navigator.mediaDevices) {
-            return;
+        if (!navigator.mediaDevices || !cameraSelect) return;
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const selected = cameraSelect.value;
+        const track = cameraStream?.getVideoTracks()[0];
+        const activeId = track?.readyState === "live" ? track.getSettings().deviceId : "";
+        const cameras = devices.filter(device => device.kind === "videoinput");
+        cameraSelect.innerHTML = '<option value="">Default Camera</option>';
+        cameras.forEach((camera, index) => {
+            const option = document.createElement("option");
+            option.value = camera.deviceId;
+            option.textContent = camera.label || `Camera ${index + 1}`;
+            cameraSelect.appendChild(option);
+        });
+        const ids = Array.from(cameraSelect.options, option => option.value);
+        if (activeId && ids.includes(activeId)) {
+            cameraSelect.value = activeId;
+        } else if (selected && ids.includes(selected)) {
+            cameraSelect.value = selected;
         }
-
-        const devices =
-            await navigator.mediaDevices
-                .enumerateDevices();
-
-        const cameras =
-            devices.filter(
-                device =>
-                    device.kind === "videoinput"
-            );
-
-        cameraSelect.innerHTML =
-            '<option value="">Default Camera</option>';
-
-        cameras.forEach(
-            (camera, index) => {
-
-                const option =
-                    document.createElement(
-                        "option"
-                    );
-
-                option.value =
-                    camera.deviceId;
-
-                option.textContent =
-                    camera.label ||
-                    `Camera ${index + 1}`;
-
-                cameraSelect.appendChild(
-                    option
-                );
-            }
-        );
     }
 
 
@@ -288,30 +269,10 @@ document.addEventListener("DOMContentLoaded", () => {
             const selectedCamera =
                 cameraSelect.value;
 
-            const cameraMode =
-                cameraModeSelect
-                    ? cameraModeSelect.value
-                    : "balanced";
-
-            let width = 1920;
-            let height = 1080;
-            let frameRate = 30;
-
-            if (cameraMode === "detail") {
-
-                width = 1920;
-                height = 1440;
-                frameRate = 30;
-
-            } else if (
-                cameraMode === "speed"
-            ) {
-
-                width = 1920;
-                height = 1080;
-                frameRate = 60;
-            }
-
+            const width = 1920;
+            const height = 1080;
+            const frameRate = 30;
+            
             const videoConstraints = {
 
                 width: {
@@ -352,7 +313,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 track.getSettings();
 
             cameraStatus.textContent =
-                `Connected — ${settings.width}×${settings.height} @ ${Math.round(settings.frameRate)} fps`;
+                `Connected — ${track.label || "Camera"} — ${settings.width}×${settings.height} @ ${Math.round(settings.frameRate)} fps`;
 
             await updateCameraList();
 

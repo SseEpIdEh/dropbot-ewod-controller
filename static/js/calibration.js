@@ -299,9 +299,8 @@
                 const j = i * 4;
                 gray[i] = Math.round(0.299 * rgba[j] + 0.587 * rgba[j+1] + 0.114 * rgba[j+2]);
                 if (silver) {
-                    // Silver has nearly equal R/G/B; green PCB has much lower red than green.
-                    const neutral = (rgba[j] - rgba[j+1] + 50) / 44;
-                    silver[i] = Math.max(0, Math.min(1, neutral));
+                    //Brightness-based electrode detection for gold-black PCB.   
+                    silver[i] = gray[i] / 255;
                 }
             }
             return { width, height, gray, silver, signature: info };

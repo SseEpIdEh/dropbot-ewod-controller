@@ -1,480 +1,175 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg
-   height="119.853"
-   version="1.2"
-   width="145.60437"
-   id="svg235"
-   sodipodi:docname="ewod-chip.svg"
-   inkscape:version="1.4 (e7c3feb1, 2024-10-09)"
-   xml:space="preserve"
-   viewBox="0 0 145.60438 119.85298"
-   inkscape:export-filename="Version 41svg"
-   inkscape:export-xdpi="96"
-   inkscape:export-ydpi="96"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg"
-   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:cc="http://creativecommons.org/ns#"
-   xmlns:dc="http://purl.org/dc/elements/1.1/"><metadata
-     id="metadata239"><rdf:RDF><cc:Work
-         rdf:about=""><dc:format>image/svg+xml</dc:format><dc:type
-           rdf:resource="http://purl.org/dc/dcmitype/StillImage" /></cc:Work></rdf:RDF></metadata><sodipodi:namedview
-     pagecolor="#ffffff"
-     bordercolor="#666666"
-     borderopacity="1"
-     objecttolerance="10"
-     gridtolerance="10"
-     guidetolerance="10"
-     inkscape:pageopacity="0"
-     inkscape:pageshadow="2"
-     inkscape:window-width="1920"
-     inkscape:window-height="1080"
-     id="namedview237"
-     showgrid="false"
-     inkscape:zoom="3.7266627"
-     inkscape:cx="139.6692"
-     inkscape:cy="85.465207"
-     inkscape:window-x="0"
-     inkscape:window-y="255"
-     inkscape:window-maximized="0"
-     inkscape:current-layer="layer1-2"
-     fit-margin-top="0"
-     fit-margin-left="0"
-     fit-margin-right="0"
-     fit-margin-bottom="0"
-     inkscape:showpageshadow="0"
-     inkscape:pagecheckerboard="false"
-     inkscape:deskcolor="#505050"
-     borderlayer="true"
-     showborder="false"
-     inkscape:antialias-rendering="false"
-     inkscape:document-units="px"
-     showguides="true"><inkscape:page
-       x="0"
-       y="0"
-       width="145.60439"
-       height="119.85298"
-       id="page2"
-       margin="0"
-       bleed="0" /></sodipodi:namedview><defs
-     id="defs2"><linearGradient
-       id="swatch1"
-       inkscape:swatch="solid"><stop
-         style="stop-color:#000000;stop-opacity:1;"
-         offset="0"
-         id="stop1" /></linearGradient><linearGradient
-       id="swatch3"
-       inkscape:swatch="solid"><stop
-         style="stop-color:#000000;stop-opacity:1;"
-         offset="0"
-         id="stop3" /></linearGradient><linearGradient
-       id="swatch9"
-       inkscape:swatch="solid"><stop
-         style="stop-color:#008000;stop-opacity:1;"
-         offset="0"
-         id="stop9" /></linearGradient></defs><g
-     id="layer1-2"
-     inkscape:groupmode="layer"
-     inkscape:label="Device"
-     style="display:inline"><path
-       d="M 71.591296,85.336015 L 67.817647,85.409165 L 67.293181,82.291031 L 67.317378,81.572459 L 68.486,79.168701 H 70.610393 H 71.591296 H 74.013074 L 73.254591,82.128996 V 82.375721 L 74.013074,85.336015 Z"
-       data-channels="45"
-       id="electrode047"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 71.142192,72.754658 H 74.26593 L 75.02433,75.714952 V 75.961677 L 74.26593,78.921976 H 72.123095 H 71.142192 H 68.703775 L 69.478898,75.961677 V 75.714952 L 68.703775,72.754658 Z"
-       data-channels="114"
-       id="electrode046"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 71.001692,66.390759 H 74.284776 L 75.081864,69.351053 V 69.597779 L 74.284776,72.558073 H 72.032634 H 71.001692 H 68.438888 L 69.253551,69.597779 V 69.351053 L 68.438888,66.390759 Z"
-       data-channels="20"
-       id="electrode049"
-       style="display:inline;fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 71.125553,53.512459 H 74.013074 L 74.951165,56.472835 V 56.719479 L 73.996435,59.679854 H 72.106456 H 71.125553 H 68.687135 L 69.462259,56.719479 V 56.472835 L 68.687135,53.512459 Z"
-       data-channels="10"
-       id="electrode044"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 71.599174,66.093893 H 68.416725 L 67.382818,63.133517 V 62.886874 L 68.416725,59.926498 H 70.518083 H 71.599174 H 74.268309 L 73.432355,62.886874 V 63.133517 L 74.268309,66.093893 Z"
-       data-channels="26"
-       id="electrode043"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 77.216188,79.237075 L 74.205,79.230859 L 73.458949,82.128996 V 82.375721 L 74.217432,85.336015 L 76.303659,85.336096 H 77.284562 H 80.080857 L 79.069518,82.375721 V 82.128996 L 80.068425,79.243291 Z"
-       data-channels="118"
-       id="electrode000"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 65.40043,72.754658 H 68.467559 L 69.226042,75.714952 V 75.961677 L 68.467559,78.921976 H 66.381333 H 65.40043 H 62.635993 L 63.615473,75.961677 V 75.714952 L 62.635993,72.754658 Z"
-       data-channels="57"
-       id="electrode001"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 59.537006,72.754658 H 62.383137 L 63.362617,75.714952 V 75.961677 L 62.383137,78.921976 H 60.517825 H 59.537006 H 57.04198 L 57.873627,75.961677 V 75.714952 L 57.04198,72.754658 Z"
-       data-channels="16"
-       id="electrode002"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 48.085965,72.754658 H 51.07993 L 51.911577,75.714952 V 75.961677 L 51.07993,78.921976 H 49.066784 H 48.085965 L 43.990952,78.934173 L 44.104699,72.760254 Z"
-       data-channels="53"
-       id="electrode003"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccc" /><path
-       d="M 43.884213,72.757478 L 43.721986,78.978036 L 37.804037,78.984486 L 37.719703,85.561238 L 19.666219,85.326317 L 8.6222225,80.343115 L 8.8701115,69.52748 L 20.453744,66.20146 L 37.806172,66.278798 L 37.812396,72.90311 Z"
-       data-channels="12"
-       id="electrode004"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="ccccccccccc" /><path
-       d="M 98.092036,85.353315 L 98.134889,79.35263 V 79.35263 L 104.291,79.411787 L 104.29725,72.787474 L 121.64966,72.710136 L 133.23329,76.036156 L 133.48118,86.851789 L 122.43718,91.834991 L 104.38372,92.069914 L 104.29937,85.493159 Z"
-       data-channels="89"
-       id="electrode050"
-       style="display:inline;fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 67.449446,105.73376 L 74.669689,105.77885 L 74.609767,99.110453 L 116.01915,99.462378 L 115.93425,111.75541 L 115.90366,117.95281 L 22.26409,118.08065 L 22.313816,112.40995 L 22.450897,98.907289 L 67.372124,99.149723 Z"
-       data-channels="33"
-       id="electrode088"
-       style="display:inline;fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="ccccccccccc" /><path
-       d="M 83.005354,79.240016 L 80.300152,79.227431 L 79.293009,82.124801 V 82.371526 L 80.304347,85.33182 H 82.137801 H 83.11862 H 85.613647 L 84.855164,82.371526 V 82.124801 L 85.659792,79.256797 Z"
-       data-channels="65"
-       id="electrode007"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 71.591296,53.265815 H 68.703775 L 67.692436,50.30544 V 50.058797 L 68.703775,47.09842 H 70.610393 H 71.591296 H 74.013074 L 73.254591,50.058797 V 50.30544 L 74.013074,53.265815 Z"
-       data-channels="32"
-       id="electrode008"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 71.142192,40.803482 H 74.26593 L 75.02433,43.706609 V 43.94857 L 74.26593,46.851697 L 72.123095,46.851777 H 71.142192 L 68.703775,46.851697 L 69.478898,43.94857 V 43.706689 L 68.703775,40.803482 Z"
-       data-channels="90"
-       id="electrode009"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 71.152484,34.290821 H 74.276221 L 75.03462,37.251115 V 37.49784 L 74.276221,40.458135 L 72.133387,40.458217 H 71.152484 L 68.714066,40.458135 L 69.489188,37.49784 V 37.251197 L 68.714066,34.290821 Z"
-       data-channels="86"
-       id="electrode048"
-       style="display:inline;fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 71.764817,27.845929 H 68.849033 L 68.09055,30.806224 V 31.052949 L 68.849033,34.013243 H 70.991867 H 71.97277 H 74.45609 L 73.636065,31.052949 V 30.806224 L 74.203234,27.845929 Z"
-       data-channels="82"
-       id="electrode010"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 71.114555,21.513533 H 74.238293 L 74.996692,24.473827 V 24.720552 L 74.238293,27.680847 H 72.095458 H 71.114555 H 68.928993 L 69.45126,24.720552 V 24.473827 L 68.928993,21.513533 Z"
-       data-channels="78"
-       id="electrode011"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 65.40043,40.803482 H 68.467559 L 69.226042,43.706609 V 43.94857 L 68.467559,46.851697 L 66.381333,46.851777 H 65.40043 L 62.635993,46.851697 L 63.615473,43.94857 V 43.706609 L 62.635993,40.803482 Z"
-       data-channels="36"
-       id="electrode012"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 59.537006,40.803482 H 62.383137 L 63.362617,43.706609 V 43.94857 L 62.383137,46.851695 H 60.517825 H 59.537006 H 57.04198 L 57.873627,43.94857 V 43.706609 L 57.04198,40.803482 Z"
-       data-channels="42"
-       id="electrode013"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 50.14434,40.837248 L 51.230319,40.817067 L 51.937525,43.730687 V 43.97184 L 51.267601,46.862377 L 50.604081,46.865279 H 50.14434 H 45.622384 V 40.837248 Z"
-       data-channels="28"
-       id="electrode014"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccc" /><path
-       d="M 39.467679,40.888932 L 45.460274,40.829645 L 45.456491,46.877512 L 39.45932,46.970308 L 39.374986,53.54706 L 21.321502,53.312138 L 10.277505,48.328936 L 10.525394,37.513302 L 22.109027,34.187282 L 39.461455,34.26462 Z"
-       data-channels="34"
-       id="electrode015"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="ccccccccccc" /><path
-       d="M 71.81643,21.266807 H 68.928993 L 67.917654,18.306513 V 18.059787 L 68.928993,15.099493 H 70.835611 H 71.81643 H 74.238293 L 73.479808,18.059787 V 18.306513 L 74.238293,21.266807 Z"
-       data-channels="46"
-       id="electrode016"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 71.367411,8.6853726 H 74.491064 L 75.249548,11.645748 V 11.892391 L 74.491064,14.852768 H 72.34823 H 71.367411 H 68.928993 L 69.704032,11.892473 V 11.645748 L 68.928993,8.6853726 Z"
-       data-channels="54"
-       id="electrode017"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 95.024044,15.065439 L 91.997425,15.089365 L 91.198431,18.127024 V 18.373667 L 91.942488,21.24817 L 93.51252,21.26129 L 95.16339,21.262278 L 97.48816,21.265807 L 97.493345,18.979666 L 97.488164,18.118081 L 97.499037,15.080207 Z"
-       data-channels="109"
-       id="electrode018"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 95.65623,47.09842 L 91.709858,47.095992 L 90.952254,50.080944 L 90.945665,50.367117 L 91.709363,53.287739 L 94.011117,53.294271 L 95.807891,53.295259 L 98.338126,53.298788 L 98.34377,51.012647 L 98.33813,50.151062 L 98.349964,47.113188 Z"
-       data-channels="106"
-       id="electrode032"
-       style="display:inline;fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 53.999965,14.852768 H 56.887486 L 57.825661,11.892391 V 11.645667 L 56.887486,8.6853726 H 54.980867 H 53.999965 H 51.578187 L 52.33667,11.645667 V 11.892391 L 51.578187,14.852768 Z"
-       data-channels="44"
-       id="electrode020"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 53.83299,46.851695 H 56.720511 L 57.658686,43.948527 V 43.70657 L 56.720511,40.803482 H 54.813892 H 53.83299 H 51.411212 L 52.169695,43.70657 V 43.948527 L 51.411212,46.851695 Z"
-       data-channels="38"
-       id="electrode099"
-       style="display:inline;fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 65.625564,8.6853726 H 68.692777 L 69.45126,11.645748 V 11.892391 L 68.692777,14.852768 H 66.606467 H 65.625564 H 62.86121 L 63.840608,11.892391 V 11.645748 L 62.86121,8.6853726 Z"
-       data-channels="48"
-       id="electrode021"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 59.762141,8.6853726 H 62.608355 L 63.587752,11.645748 V 11.892391 L 62.608355,14.852768 H 60.743042 H 59.762141 H 57.267198 L 58.098845,11.892391 V 11.645748 L 57.267198,8.6853726 Z"
-       data-channels="56"
-       id="electrode022"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 50.273976,8.6853726 L 51.223765,8.6832884 L 52.092501,11.645747 V 11.892391 L 51.310808,14.844493 L 50.740252,14.852768 H 50.273976 H 45.688115 V 8.6853726 Z"
-       data-channels="50"
-       id="electrode023"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccc" /><path
-       d="M 45.530871,8.6986554 L 45.502337,14.834863 L 39.241299,14.827756 L 38.855912,21.371146 L 21.386641,21.525633 L 8.8884184,17.170676 L 9.0481595,5.8870065 L 21.386641,2.3309186 L 30.375321,2.3253547 L 39.364001,2.3197908 L 39.23702,8.6081326 C 41.142484,8.6315322 43.625267,8.6907273 45.530871,8.6986554 Z"
-       data-channels="40"
-       id="electrode024"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 103.11896,21.317774 L 97.706654,21.202291 L 97.695424,18.080649 L 97.699964,15.070286 L 104.0573,15.170403 L 103.87492,15.149988 L 103.88117,8.5256751 L 121.23358,8.4483371 L 132.81721,11.774357 L 133.0651,22.58999 L 122.0211,27.573192 L 103.96764,27.808114 L 103.92546,24.519737 L 103.88329,21.23136 Z"
-       data-channels="74"
-       style="display:inline;fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="ccccccccccccccc"
-       id="electrode098" /><path
-       d="M 77.333059,47.09842 H 74.26593 L 73.507446,50.058797 V 50.30544 L 74.26593,53.265815 H 76.352156 H 77.333059 H 80.129354 L 79.118015,50.30544 V 50.058797 L 80.129354,47.09842 Z"
-       data-channels="94"
-       id="electrode031"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 83.196483,47.09842 H 80.382126 L 79.370871,50.058797 V 50.30544 L 80.382126,53.265734 L 82.21558,53.265815 H 83.196483 H 85.691426 L 84.933026,50.30544 V 50.058797 L 85.691426,47.09842 Z"
-       data-channels="98"
-       id="electrode034"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 88.997564,47.09842 H 85.962584 L 85.171952,50.058797 V 50.30544 L 85.932499,53.265734 L 88.016661,53.265815 H 88.997564 H 91.492507 L 90.734107,50.30544 V 50.058797 L 91.492507,47.09842 Z"
-       data-channels="102"
-       id="electrode097"
-       style="display:inline;fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 77.558277,15.099411 H 74.491064 L 73.732581,18.059787 V 18.306513 L 74.491064,21.266807 H 76.577374 H 77.558277 H 80.354488 L 79.343233,18.30643 V 18.059787 L 80.354488,15.099411 Z"
-       data-channels="62"
-       id="electrode035"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 83.421701,15.099411 H 80.607344 L 79.596005,18.059787 V 18.30643 L 80.607344,21.266807 H 82.440799 H 83.421701 H 85.916643 L 85.15816,18.306513 V 18.059787 L 85.916643,15.099411 Z"
-       data-channels="66"
-       id="electrode038"
-       style="fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 89.187261,15.099411 L 86.168619,15.088337 L 85.361565,18.059787 V 18.30643 L 86.089175,21.272343 L 88.206358,21.266807 H 89.187261 H 91.682204 L 90.92372,18.306513 V 18.059787 L 91.682204,15.099411 Z"
-       data-channels="70"
-       id="electrode096"
-       style="display:inline;fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 98.544334,53.267345 L 98.540416,47.135765 L 104.71992,47.26037 L 104.72617,40.636057 L 122.07858,40.558719 L 133.66221,43.884739 L 133.9101,54.700372 L 122.8661,59.683574 L 104.81264,59.918497 L 104.72829,53.341742 C 104.72829,53.341742 98.490471,53.349342 98.544334,53.267345 Z"
-       data-channels="40"
-       id="electrode033"
-       style="display:inline;fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="ccccccccccc" /><path
-       d="M 53.852283,78.948941 L 56.814654,78.917644 L 57.699364,75.899702 V 75.657745 L 56.76119,72.754658 H 54.854571 H 53.873669 H 51.45189 L 52.210373,75.657745 V 75.899702 L 51.45189,78.948941 Z"
-       data-channels="49"
-       id="electrode095"
-       style="display:inline;fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 88.965184,85.410274 L 85.877938,85.332947 L 85.139488,82.313746 V 82.071785 L 86.027936,79.268153 L 87.487022,79.288043 L 88.895568,79.268153 L 91.386962,79.288043 L 90.628479,82.071785 V 82.313746 L 91.395821,85.40296 Z"
-       data-channels="73"
-       id="electrode094"
-       style="display:inline;fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 67.826326,89.225422 L 67.8322,90.008422 L 70.313794,88.783411 L 71.235442,88.77504 L 73.972218,90.026288 L 73.964405,89.600998 L 73.968311,88.912515 L 73.995655,85.816271 L 73.994159,85.572283 L 73.696511,85.574875 L 67.831322,85.564146 Z"
-       data-channels="97"
-       id="electrode093"
-       style="display:inline;fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 67.840215,92.309408 L 67.897626,94.640543 L 70.537137,93.551084 L 71.139831,93.522607 L 73.957737,94.640543 L 73.957818,93.054931 V 92.309408 L 73.964414,90.357902 L 71.199454,89.068036 L 70.300181,89.028598 L 67.849744,90.314949 Z"
-       data-channels="105"
-       id="electrode092"
-       style="display:inline;fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 67.976428,98.009407 L 68.002425,98.998656 L 70.542474,100.17738 H 71.419568 L 74.239861,98.99031 V 98.99031 V 98.009407 L 74.157254,95.115113 L 71.194053,93.803864 L 70.691031,93.84658 L 67.985883,94.948917 Z"
-       data-channels="41"
-       id="electrode090"
-       style="display:inline;fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="cccccccccccc" /><path
-       d="M 67.965319,100.64966 V 99.222835 L 70.422556,100.39607 L 71.259825,100.44804 L 74.195061,99.214317 L 74.203579,100.1311 L 74.220615,100.65818 L 74.237651,105.10881 L 74.239861,105.40666 L 73.807409,105.40491 L 68.260579,105.39814 L 67.953149,105.39502 Z"
-       data-channels="37"
-       style="display:inline;fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="ccccccccccccc"
-       id="electrode091" /><path
-       d="M 93.177223,79.289926 H 91.780534 L 90.911649,82.108035 L 90.910979,82.404815 L 91.603345,85.380474 L 92.684204,85.398193 H 93.646774 H 97.534331 L 97.851945,85.409275 L 97.831995,85.161195 L 97.825367,79.586664 L 97.822314,79.277693 Z"
-       data-channels="81"
-       id="electrode005"
-       style="display:inline;fill:#0000ff;stroke-width:1.36"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="ccccccccccccc" /></g><g
-     id="layer2-2"
-     inkscape:groupmode="layer"
-     inkscape:label="Connections"
-     style="display:inline"><path
-       id="line0"
-       style="fill:#000080;stroke:#000000;stroke-width:0.136"
-       d="M 72.032633,35.644264 V 41.86168" /><path
-       id="line1"
-       style="fill:#000080;stroke:#000000;stroke-width:0.136"
-       d="M 72.03263,23.075691 V 13.170525" /><path
-       id="line50"
-       style="display:inline;fill:#000080;stroke:#000000;stroke-width:0.135999"
-       d="M 72.032634,77.613823 V 67.895487" /><path
-       id="line54"
-       style="display:inline;fill:#000080;stroke:#000000;stroke-width:0.136"
-       d="M 72.03263,16.437167 V 8.1532028" /><path
-       id="line2"
-       style="display:inline;fill:#000080;stroke:#000000;stroke-width:0.136001;stroke-dasharray:none"
-       d="M 72.032629,63.261625 V 58.158871" /><path
-       id="line31"
-       style="fill:#000080;stroke:#000000;stroke-width:0.136001"
-       d="M 72.032632,49.437894 V 58.708892" /><path
-       id="line6"
-       style="fill:#000080;stroke:#000000;stroke-width:0.136"
-       d="M 47.56156,43.948567 L 29.237183,43.888424"
-       sodipodi:nodetypes="cc" /><path
-       id="line8"
-       style="display:inline;fill:#000080;stroke:#000000;stroke-width:0.136"
-       d="M 80.774534,82.108034 H 71.964633" /><path
-       id="line9"
-       style="fill:#000080;stroke:#000000;stroke-width:0.136"
-       d="M 72.032632,29.98409 V 36.16116" /><path
-       id="line10"
-       style="fill:#000080;stroke:#000000;stroke-width:0.136"
-       d="M 72.03263,30.47655 V 22.693861" /><path
-       id="line11"
-       style="fill:#000080;stroke:#000000;stroke-width:0.136"
-       d="M 94.880463,82.108035 L 125.11621,82.203715"
-       sodipodi:nodetypes="cc" /><path
-       id="line38"
-       style="fill:#000080;stroke:#000000;stroke-width:0.136"
-       d="M 80.445592,82.108034 H 86.702477" /><path
-       id="line48"
-       style="display:inline;fill:#000080;stroke:#000000;stroke-width:0.136"
-       d="M 85.737181,82.108035 H 94.880463" /><path
-       id="line12"
-       style="stroke:#000000;stroke-width:0.136;fill:#000080"
-       d="M 48.634729,75.723402 H 15.827086"
-       sodipodi:nodetypes="cc" /><path
-       id="line13"
-       style="fill:#000080;stroke:#000000;stroke-width:0.136"
-       d="M 71.988911,18.306429 H 77.599944" /><path
-       id="line14"
-       style="fill:#000080;stroke:#000000;stroke-width:0.136"
-       d="M 66.757169,75.706499 H 72.100632" /><path
-       id="line15"
-       style="stroke:#000000;stroke-width:0.136001;fill:#000080"
-       d="M 66.757169,75.714952 H 60.473777" /><path
-       id="line47"
-       style="display:inline;stroke:#000000;stroke-width:0.136001;fill:#000080"
-       d="M 60.473777,75.723402 H 48.634728" /><path
-       id="line16"
-       style="stroke:#000000;stroke-width:0.136;stroke-dasharray:none;fill:#000080"
-       d="M 49.627377,11.238276 H 22.639307" /><path
-       id="line17"
-       style="fill:#000080;stroke:#000000;stroke-width:0.135999;stroke-dasharray:none"
-       d="M 49.627376,11.238276 H 62.86121" /><path
-       id="line46"
-       style="display:inline;fill:#000080;stroke:#000000;stroke-width:0.136;stroke-dasharray:none"
-       d="M 62.116732,11.238276 H 72.05404" /><path
-       id="line45"
-       style="display:inline;fill:#000080;stroke:#000000;stroke-width:0.136;stroke-dasharray:none"
-       d="M 72.032636,69.154038 V 60.920164" /><path
-       id="line24"
-       style="fill:#000080;stroke:#000000;stroke-width:0.136"
-       d="M 46.13535,43.948567 H 62.931556" /><path
-       id="line35"
-       style="stroke:#000000;stroke-width:0.136;fill:#000080"
-       d="M 93.121581,49.846174 L 123.06853,49.735412"
-       sodipodi:nodetypes="cc" /><path
-       id="line25"
-       style="stroke:#000000;stroke-width:0.136;fill:#000080"
-       d="M 93.121581,49.846174 H 86.472909" /><path
-       id="line27"
-       style="stroke:#000000;stroke-width:0.136;fill:#000080"
-       d="M 86.47291,49.846174 H 80.460277" /><path
-       id="line44"
-       style="display:inline;stroke:#000000;stroke-width:0.136;fill:#000080"
-       d="M 80.460271,49.846174 H 72.100632" /><path
-       id="line28"
-       style="fill:#000080;stroke:#000000;stroke-width:0.136"
-       d="M 72.032643,99.639159 V 88.114781" /><path
-       id="line43"
-       style="display:inline;fill:#000080;stroke:#000000;stroke-width:0.136"
-       d="M 72.03264,116.46032 V 98.663414" /><path
-       id="line29"
-       style="fill:#000080;stroke:#000000;stroke-width:0.136"
-       d="M 62.735627,43.948569 H 72.100631" /><path
-       id="line37"
-       style="display:inline;fill:#000080;stroke:#000000;stroke-width:0.136"
-       d="M 72.032629,41.185903 V 62.582048" /><path
-       id="line36"
-       style="display:inline;fill:#000080;stroke:#000000;stroke-width:0.136"
-       d="M 77.599945,18.30643 H 86.760479" /><path
-       id="line41"
-       style="display:inline;fill:#000080;stroke:#000000;stroke-width:0.136001"
-       d="M 93.943521,18.30643 H 85.916643" /><path
-       id="line39"
-       style="display:inline;fill:#000080;stroke:#000000;stroke-width:0.136"
-       d="M 91.682207,18.306431 H 120.30462" /><path
-       id="line40"
-       style="display:inline;fill:#000080;stroke:#000000;stroke-width:0.136"
-       d="M 72.032633,81.052843 V 90.469942" /><path
-       id="line30"
-       style="display:inline;fill:#000080;stroke:#000000;stroke-width:0.136"
-       d="M 72.03263,84.157736 V 75.638499" /></g><desc
-     id="desc1">2x3 Sci-Bots DropBot Chip Template.dxf - scale = 1.000000, origin = (0.000000, 0.000000), method = manual</desc></svg>
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" height="112.88017182586458" version="1.2" width="145.60437" id="svg235" sodipodi:docname="device_V8.svg" inkscape:version="1.4 (e7c3feb1, 2024-10-09)" viewBox="0 0 173.063410 134.167865" preserveAspectRatio="xMidYMid meet">
+  <metadata id="metadata239">
+    <rdf:RDF>
+      <cc:Work rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+        <dc:title/>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <sodipodi:namedview pagecolor="#ffffff" bordercolor="#666666" borderopacity="1" objecttolerance="10" gridtolerance="10" guidetolerance="10" inkscape:pageopacity="0" inkscape:pageshadow="2" inkscape:window-width="1920" inkscape:window-height="1080" id="namedview237" showgrid="false" inkscape:window-x="0" inkscape:window-y="255" inkscape:window-maximized="0" inkscape:current-layer="layer1" fit-margin-top="0" fit-margin-left="0" fit-margin-right="0" fit-margin-bottom="0" inkscape:showpageshadow="0" inkscape:pagecheckerboard="0" inkscape:deskcolor="#505050"/>
+  <defs id="defs2"/>
+  <g id="layer1-2" inkscape:groupmode="layer" inkscape:label="Device" style="display:inline">
+    <path d="M 40.012702,18.482593 L 39.793489,17.265585 L 39.736796,16.891412 L 40.303725,15.375942 L 39.612072,13.966178 L 40.042938,12.529837 L 39.305930,12.518498 L 37.612702,12.492042 L 36.985300,12.480703 L 36.577111,12.476923 L 36.573332,13.062750 L 36.569552,14.071884 L 36.569552,16.985900 L 36.561993,18.452357 L 37.242308,18.459916 L 37.896166,18.463695 L 39.162308,18.471254 Z" data-channels="48" id="electrode014" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 130.237584,18.331412 L 130.630654,16.589049 L 129.944111,15.203747 L 130.698686,13.761963 L 130.354749,12.688577 L 131.299631,12.703695 L 132.089552,12.722593 L 132.943725,12.733931 L 133.291442,12.741490 L 133.287662,12.956923 L 133.276324,13.916923 L 133.249867,16.796923 L 133.234749,18.448577 L 132.622466,18.425900 L 131.874119,18.395664 L 130.679788,18.350309 Z" data-channels="67" id="electrode003" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 125.067190,18.134876 L 127.777111,18.229364 L 129.814277,18.304955 L 130.188450,16.641963 L 130.041551,16.355433 L 129.474119,15.198183 L 130.248922,13.724168 L 129.920103,12.699916 L 125.516954,12.601648 L 123.033804,11.456451 L 114.446717,7.295191 L 110.058686,5.171097 L 109.722308,12.355979 L 111.008149,13.112357 L 112.976481,12.480703 L 112.469269,14.509062 L 113.280151,15.914846 L 112.450314,17.383880 L 113.039777,19.399831 L 111.030614,18.745867 L 109.683632,19.563137 L 110.081363,26.774876 L 122.175851,19.801648 Z" data-channels="63" id="electrode061" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 46.041048,18.524168 L 42.492072,18.482593 L 40.436009,18.482593 L 40.269710,17.530152 L 40.171442,16.921648 L 40.764828,15.353144 L 40.058056,13.932042 L 40.477584,12.533616 L 45.629080,12.609207 L 47.836324,11.573616 L 52.386875,9.373931 L 55.898056,7.608892 L 57.459326,6.820823 L 60.263410,5.405427 L 60.603568,12.469364 L 58.993489,13.421805 L 57.314536,12.862670 L 56.693972,14.887071 L 57.523253,16.305585 L 56.718214,17.741805 L 57.301092,19.678617 L 58.955694,19.185585 L 60.395694,20.077553 L 60.270969,27.099916 L 48.270969,19.881018 Z" data-channels="57" id="electrode045" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 112.382789,13.113078 L 112.027820,14.574561 L 112.798843,15.923853 L 111.997584,17.333616 L 112.420891,18.766057 L 110.977111,18.286057 L 109.474466,19.196617 L 108.104364,18.385519 L 106.672229,18.815191 L 106.282938,17.435664 L 107.114434,15.980546 L 106.264040,14.521648 L 106.687347,13.096766 L 108.193036,13.538604 L 109.548450,12.737711 L 110.965773,13.569207 Z" data-channels="71" id="electrode062" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 106.231691,13.162212 L 105.812164,14.579535 L 106.632321,15.981740 L 105.827282,17.376386 L 106.254369,18.884417 L 104.795471,18.430874 L 103.370589,19.273708 L 101.953266,18.434653 L 100.515379,18.875664 L 100.126088,17.484797 L 100.972702,16.033459 L 100.118529,14.585900 L 100.545245,13.149313 L 102.041938,13.587738 L 103.397352,12.786845 L 104.814675,13.618341 Z" data-channels="75" id="electrode034" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 100.084513,13.218905 L 99.664985,14.636228 L 100.075064,15.334843 L 100.488922,16.033459 L 99.672544,17.431884 L 100.099631,18.943695 L 98.648292,18.487567 L 97.223410,19.330401 L 95.806088,18.491346 L 94.355055,18.898341 L 93.965764,17.507475 L 94.801039,16.067475 L 93.958205,14.604797 L 94.362614,13.210152 L 95.894759,13.644431 L 97.250173,12.843538 L 98.667496,13.675034 Z" data-channels="79" id="electrode056" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 93.912238,13.241582 L 93.492711,14.658905 L 94.312868,16.061110 L 93.507829,17.455756 L 93.934915,18.963787 L 92.476018,18.510244 L 91.051136,19.353078 L 89.633813,18.514023 L 88.209237,18.929771 L 87.804828,17.518813 L 88.643883,16.067475 L 87.808607,14.646372 L 88.225791,13.228683 L 89.722484,13.667108 L 91.077899,12.866215 L 92.495221,13.697711 Z" data-channels="62" id="electrode064" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 87.785930,13.239504 L 87.358832,14.703065 L 88.163883,16.069092 L 87.355177,17.463738 L 87.789710,18.973931 L 86.345930,18.516609 L 84.879473,19.363223 L 83.481162,18.522006 L 82.090295,18.937754 L 81.670654,17.567947 L 82.509710,16.120388 L 81.659316,14.665270 L 82.082623,13.232829 L 83.569833,13.675090 L 84.925247,12.874197 L 86.342570,13.705693 Z" data-channels="40" id="electrode022" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 81.624994,13.302055 L 81.205466,14.719378 L 82.025624,16.121582 L 81.220585,17.516228 L 81.674434,19.019286 L 80.188774,18.570716 L 78.763892,19.413551 L 77.346569,18.574496 L 75.959788,18.996609 L 75.521363,17.609522 L 76.390654,16.158183 L 75.525143,14.706845 L 75.938547,13.289155 L 77.435240,13.727580 L 78.790654,12.926687 L 80.207977,13.758183 Z" data-channels="32" id="electrode069" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 75.491127,13.334876 L 75.073383,14.760748 L 75.899316,16.158183 L 75.067820,17.556609 L 75.544040,19.064640 L 74.054600,18.608511 L 72.629718,19.451346 L 71.212396,18.612291 L 69.821529,19.028039 L 69.406088,17.632199 L 70.237584,16.214876 L 69.396185,14.732935 L 69.804374,13.326951 L 71.301067,13.765376 L 72.656481,12.964483 L 74.073804,13.795979 Z" data-channels="36" id="electrode031" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 69.353174,13.387790 L 68.941206,14.782435 L 69.757584,16.222435 L 68.952544,17.575506 L 69.406088,19.121333 L 67.864898,18.650967 L 66.440016,19.493802 L 65.022694,18.654746 L 63.604513,19.087317 L 63.216386,17.674654 L 64.047882,16.257332 L 63.206483,14.775390 L 63.614672,13.369406 L 65.111365,13.807831 L 66.466779,13.006938 L 67.884102,13.838434 Z" data-channels="56" id="electrode013" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 63.170574,13.392741 L 62.754119,14.835349 L 63.563720,16.261436 L 62.766115,17.612186 L 63.169867,19.083538 L 61.826392,18.710925 L 60.407032,19.593774 L 59.008607,18.735821 L 57.579946,19.155349 L 57.171874,17.790168 L 58.006927,16.306050 L 57.149080,14.839128 L 57.591284,13.399128 L 59.042623,13.879128 L 60.493962,13.021175 L 61.845596,13.898392 Z" data-channels="44" id="electrode021" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 110.175851,27.201963 L 110.098889,30.581254 L 132.677257,30.504567 L 143.369541,30.542362 L 147.349383,30.504567 L 169.298544,20.180893 L 169.304659,11.372598 L 146.389383,1.889764 L 143.509383,1.889764 L 139.506864,1.889764 L 131.547179,1.923780 L 120.117887,1.889764 L 110.007024,1.889764 L 109.971300,4.647035 L 119.491929,9.254279 L 125.607205,12.181912 L 133.710618,12.332787 L 133.646717,18.883223 L 125.169237,18.558183 Z" data-channels="66" id="electrode063" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 60.255345,27.578215 L 60.332598,30.745527 L 36.963780,30.666157 L 26.271496,30.703952 L 22.291654,30.666157 L 1.889764,19.601306 L 1.889764,11.777246 L 23.251654,2.051354 L 26.131654,2.051354 L 30.134173,2.051354 L 38.093858,2.085369 L 49.523150,2.051354 L 60.200315,2.051354 L 60.017741,5.065270 L 57.623074,6.270852 L 53.634119,8.285427 L 53.458866,8.373592 L 52.401993,8.905270 L 50.829710,9.668734 L 48.248292,10.915979 L 47.514217,11.266537 L 45.557303,12.192945 L 36.161363,12.053616 L 36.142715,18.868108 L 45.891764,18.944742 L 47.318529,19.816766 Z" data-channels="52" id="electrode086" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 87.744355,25.108105 L 86.330812,24.681018 L 84.928607,25.501175 L 83.537741,24.692357 L 82.025930,25.123223 L 82.478279,23.667798 L 81.635444,22.242917 L 82.474500,20.825594 L 82.052387,19.385900 L 83.420576,18.977711 L 84.871914,19.850782 L 86.395064,18.970152 L 87.782151,19.408577 L 87.321415,20.914265 L 88.122308,22.269679 L 87.290812,23.687002 Z" data-channels="83" id="electrode036" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 87.782151,31.246057 L 86.368607,30.834089 L 84.947505,31.646687 L 83.599472,30.856717 L 82.049065,31.295807 L 82.512295,29.805751 L 81.669460,28.380869 L 82.508515,26.963546 L 82.109080,25.535191 L 83.477269,25.145900 L 84.924828,25.988734 L 86.382448,25.135310 L 87.793550,25.556564 L 87.355431,27.052218 L 88.156324,28.407632 L 87.324828,29.824955 Z" data-channels="87" id="electrode055" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 87.817791,37.378405 L 86.400469,36.958877 L 84.998264,37.779035 L 83.603618,36.973996 L 82.095587,37.401082 L 82.549130,35.942185 L 81.706295,34.517303 L 82.545351,33.099980 L 82.127977,31.707160 L 83.541521,31.306530 L 84.943725,32.130467 L 86.413962,31.283853 L 87.827505,31.692042 L 87.392266,33.188651 L 88.193159,34.544066 L 87.361663,35.961388 Z" data-channels="91" id="electrode039" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 87.856547,43.510318 L 86.444198,43.087317 L 85.045773,43.915034 L 83.647347,43.098656 L 82.135536,43.540860 L 82.587885,42.074098 L 81.745051,40.649216 L 82.584106,39.231893 L 82.168358,37.814876 L 83.545300,37.418026 L 84.992859,38.268420 L 86.455536,37.410467 L 87.869446,37.823871 L 87.431021,39.320564 L 88.231914,40.675979 L 87.400418,42.093301 Z" data-channels="95" id="electrode040" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 87.929552,49.622120 L 86.432859,49.229049 L 85.030654,50.026530 L 83.662466,49.240388 L 82.199788,49.656136 L 82.625314,48.187937 L 81.782479,46.763055 L 82.621534,45.345732 L 82.205786,43.954866 L 83.591218,43.551167 L 85.050115,44.394002 L 86.497674,43.539829 L 87.873422,43.948018 L 87.468450,45.434404 L 88.269343,46.789818 L 87.437847,48.207141 Z" data-channels="99" id="electrode077" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 40.383095,54.883223 L 39.959788,53.405427 L 40.689237,51.878498 L 39.838843,50.419601 L 40.250812,48.907790 L 39.026245,48.904010 L 37.907505,48.896451 L 37.393489,48.892671 L 37.287662,48.892671 L 37.295221,49.576766 L 37.299001,50.563223 L 37.325458,53.450782 L 37.329237,54.837868 L 37.926403,54.849207 L 38.754119,54.856766 L 39.551599,54.871884 Z" data-channels="53" id="electrode046" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 130.173332,54.713144 L 130.464355,53.428105 L 129.689552,52.010782 L 130.498371,50.555664 L 130.120418,49.145900 L 131.333647,49.145900 L 132.206717,49.145900 L 132.777426,49.145900 L 133.068450,49.145900 L 133.060891,49.731727 L 133.053332,50.703065 L 133.023095,53.571727 L 133.015536,54.142435 L 133.007977,54.686687 L 131.998843,54.698026 L 131.220261,54.705585 Z" data-channels="70" id="electrode041" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 45.920103,54.962593 L 42.900261,54.917238 L 40.817741,54.887002 L 40.411756,53.443226 L 40.774843,52.657085 L 41.158813,51.867250 L 40.289254,50.359763 L 40.689415,48.909173 L 45.939001,48.934246 L 49.329237,47.123853 L 58.252702,42.365427 L 60.492639,41.235349 L 60.817353,49.068627 L 59.320758,49.988727 L 57.643461,49.502910 L 57.009237,51.390939 L 57.825615,52.883853 L 57.016796,54.225585 L 57.587505,56.134246 L 59.159788,55.669364 L 60.667820,56.534876 L 60.539535,63.472464 L 48.554434,56.512199 Z" data-channels="20" id="electrode029" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 125.173017,54.762278 L 127.520103,54.732042 L 129.746245,54.705585 L 130.018333,53.489923 L 129.621483,52.764253 L 129.206309,52.007592 L 130.045364,50.499560 L 129.685735,49.124568 L 124.364198,49.138341 L 122.843811,48.400728 L 115.620994,44.896588 L 109.745031,42.015764 L 109.699631,49.108105 L 111.086717,49.928262 L 113.135221,49.327317 L 112.553174,51.315349 L 113.407347,52.732671 L 112.583410,54.199128 L 113.161678,56.285427 L 111.120733,55.722278 L 109.578686,56.614246 L 109.896129,63.626615 L 121.949042,56.615592 Z" data-channels="107" id="electrode068" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 81.942780,49.996294 L 81.550946,51.352709 L 82.377426,52.754914 L 81.576166,54.131097 L 81.980576,55.688262 L 80.534253,55.204048 L 79.109371,56.046883 L 77.692048,55.207827 L 76.301182,55.623575 L 75.885740,54.227735 L 76.717236,52.810413 L 75.875837,51.328471 L 76.284026,49.922487 L 77.780719,50.360912 L 79.136134,49.560019 L 80.553456,50.391515 Z" data-channels="8" id="electrode054" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 87.925773,50.049207 L 87.506245,51.481648 L 88.330182,52.914089 L 87.521363,54.278498 L 87.974906,55.797868 L 86.485773,55.351884 L 85.068450,56.164483 L 83.692702,55.363223 L 82.426560,55.744955 L 82.018371,54.187790 L 82.849867,52.755349 L 81.988135,51.296451 L 82.354749,50.049207 L 83.608169,49.692170 L 85.027733,50.518991 L 86.493332,49.678813 Z" data-channels="28" id="electrode082" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 112.507820,49.947160 L 112.092072,51.379601 L 112.916009,52.740231 L 112.126088,54.138656 L 112.545615,55.680703 L 111.064040,55.272514 L 109.574906,56.134246 L 108.217750,55.228354 L 106.804513,55.665585 L 106.407662,54.267160 L 107.242938,52.815821 L 106.400103,51.353144 L 106.809729,49.943014 L 108.306421,50.381439 L 109.646717,49.569207 L 111.033804,50.385585 Z" data-channels="111" id="electrode007" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 75.829663,49.975415 L 75.410135,51.392738 L 76.230293,52.794943 L 75.425254,54.189589 L 75.852340,55.697620 L 74.393443,55.244077 L 72.968561,56.086911 L 71.551238,55.247856 L 70.160372,55.663604 L 69.744930,54.267764 L 70.576426,52.850442 L 69.735027,51.368500 L 70.143216,49.962516 L 71.639909,50.400941 L 72.995323,49.600048 L 74.412646,50.431544 Z" data-channels="12" id="electrode049" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 106.362002,49.993708 L 105.942474,51.411031 L 106.755379,52.815821 L 105.957592,54.207882 L 106.384679,55.715913 L 104.925781,55.262370 L 103.500900,56.105204 L 102.083577,55.266149 L 100.692711,55.681897 L 100.277269,54.286057 L 101.108765,52.868734 L 100.292387,51.394719 L 100.655221,49.988734 L 102.172248,50.419234 L 103.527662,49.618341 L 104.944985,50.449837 Z" data-channels="115" id="electrode037" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 63.562738,50.011344 L 63.135851,51.451412 L 63.950011,52.868878 L 63.147190,54.240703 L 63.589395,55.752514 L 62.126517,55.280005 L 60.744733,56.097347 L 59.216481,55.219601 L 57.868777,55.616651 L 57.474119,54.278498 L 58.309500,52.886370 L 57.466560,51.353144 L 57.908765,50.015191 L 59.382780,50.442278 L 60.716954,49.622120 L 62.145721,50.467472 Z" data-channels="24" id="electrode083" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 69.683229,50.003418 L 69.263701,51.420741 L 70.083859,52.822946 L 69.278820,54.217591 L 69.705906,55.725623 L 68.247009,55.272079 L 66.822127,56.114914 L 65.404804,55.275859 L 64.013938,55.691607 L 63.599890,54.300450 L 64.436009,52.868734 L 63.588593,51.396503 L 63.996782,49.990518 L 65.493475,50.428944 L 66.848889,49.628050 L 68.266212,50.459546 Z" data-channels="16" id="electrode048" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 100.212711,50.039063 L 99.842623,51.451412 L 100.628765,52.857396 L 99.819946,54.225585 L 100.277269,55.767632 L 98.776490,55.307724 L 97.351608,56.150559 L 95.934285,55.311504 L 94.543419,55.727252 L 94.127977,54.331412 L 94.967032,52.910309 L 94.118075,51.432147 L 94.526264,50.026163 L 96.022957,50.464588 L 97.378371,49.663695 L 98.795694,50.495191 Z" data-channels="119" id="electrode000" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 94.086403,50.043209 L 93.666875,51.489207 L 94.479473,52.902750 L 93.674434,54.278498 L 94.109080,55.748734 L 92.629542,55.311870 L 91.204660,56.154705 L 89.787337,55.315650 L 88.396471,55.731398 L 87.971127,54.331412 L 88.812525,52.918235 L 87.956009,51.428734 L 88.356639,50.049207 L 89.876009,50.468734 L 91.231423,49.667841 L 92.648746,50.499337 Z" data-channels="61" id="electrode044" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 109.788892,64.191103 L 109.711688,67.356661 L 132.399768,67.279601 L 143.092052,67.317396 L 147.071894,67.279601 L 169.734096,55.175649 L 169.658506,47.253759 L 146.111894,38.664797 L 143.231894,38.664797 L 139.229374,38.664797 L 131.269689,38.698813 L 119.840398,38.664797 L 109.752159,38.664797 L 109.800170,41.584025 L 112.556954,42.936136 L 124.464480,48.717740 L 133.491050,48.728538 L 133.427505,55.098656 L 125.265785,55.191122 Z" data-channels="103" id="electrode065" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 60.403638,63.929189 L 60.484052,67.226207 L 37.916183,67.149555 L 27.223899,67.187350 L 23.244057,67.149555 L 2.573820,57.719633 L 2.573820,49.710814 L 23.210041,38.466720 L 27.084057,38.534751 L 31.086576,38.534751 L 39.046261,38.568767 L 50.475553,38.534751 L 60.567197,38.534751 L 60.498115,40.760697 L 57.823113,42.109323 L 45.838806,48.514148 L 36.869556,48.467800 L 36.905930,55.246057 L 45.780438,55.380246 Z" data-channels="26" id="electrode030" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 87.943476,61.897720 L 86.526153,61.478192 L 85.123948,62.298350 L 83.729303,61.493310 L 82.221271,61.920397 L 82.674814,60.461499 L 81.831980,59.036617 L 82.671035,57.619294 L 82.256481,56.236294 L 83.639788,55.816766 L 85.068450,56.644483 L 86.542466,55.801648 L 87.959788,56.228734 L 87.517950,57.707966 L 88.318843,59.063380 L 87.487347,60.480703 Z" data-channels="4" id="electrode090" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 87.995119,68.041531 L 86.577797,67.622003 L 85.175592,68.442161 L 83.780946,67.637121 L 82.272915,68.064208 L 82.726458,66.605310 L 81.883623,65.180428 L 82.722678,63.763106 L 82.313174,62.328892 L 83.673804,61.943380 L 85.121363,62.778656 L 86.584040,61.928262 L 88.008019,62.355084 L 87.569594,63.851777 L 88.370487,65.207191 L 87.538991,66.624514 Z" data-channels="0" id="electrode089" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 88.030405,74.188743 L 86.613082,73.769216 L 85.210877,74.589373 L 83.816232,73.784334 L 82.290497,74.223065 L 82.761744,72.752523 L 81.918909,71.327641 L 82.757964,69.910318 L 82.332072,68.481963 L 83.722938,68.085112 L 85.174277,68.924168 L 86.633174,68.069994 L 88.042938,68.489522 L 87.604879,69.998990 L 88.405773,71.354404 L 87.574277,72.771727 Z" data-channels="29" id="electrode071" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 88.068200,80.334255 L 86.650877,79.914728 L 85.248673,80.734885 L 83.854027,79.929846 L 82.345996,80.356932 L 82.799539,78.898035 L 81.956704,77.473153 L 82.795759,76.055830 L 82.388765,74.631254 L 83.760733,74.238183 L 85.208292,75.069679 L 86.659631,74.226845 L 88.088292,74.635034 L 87.642675,76.144501 L 88.443568,77.499916 L 87.612072,78.917238 Z" data-channels="6" id="electrode053" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 88.126088,86.449837 L 86.692592,86.050496 L 85.287662,86.870653 L 83.895742,86.060546 L 82.388765,86.483853 L 82.841254,85.033803 L 81.998419,83.608921 L 82.837474,82.191598 L 82.411442,80.776766 L 83.779631,80.379916 L 85.246088,81.222750 L 86.704985,80.368577 L 88.122814,80.783577 L 87.684389,82.280270 L 88.485283,83.635684 L 87.653786,85.053007 Z" data-channels="69" id="electrode042" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 40.961363,91.809207 L 40.556954,90.093301 L 41.301521,88.702435 L 40.504040,87.319128 L 40.984040,85.799758 L 39.532702,85.795979 L 38.595379,85.792199 L 38.088922,85.792199 L 37.915064,85.795979 L 37.918843,86.374246 L 37.926403,87.353144 L 37.964198,90.240703 L 37.964198,91.748734 L 38.481993,91.756294 L 39.113174,91.767632 L 40.156324,91.786530 Z" data-channels="37" id="electrode085" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 45.723568,91.915034 L 43.644828,91.888577 L 41.407347,91.835664 L 41.002938,90.146215 L 41.331757,89.533931 L 41.781521,88.694876 L 40.965143,87.269994 L 41.417000,85.817597 L 45.846055,85.813667 L 54.216166,81.929522 L 60.187820,78.811412 L 61.828135,77.953459 L 61.272544,85.784640 L 59.473489,86.808892 L 57.748819,86.273019 L 57.193062,88.316976 L 58.007618,89.703662 L 57.199669,91.138269 L 57.802938,93.082908 L 59.423633,92.574452 L 61.243756,93.659614 L 61.162938,100.441648 L 49.079788,93.767002 Z" data-channels="13" id="electrode050" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 130.214906,92.009522 L 130.600418,90.414561 L 129.833174,89.027475 L 130.634434,87.610152 L 130.199788,86.102120 L 130.577741,86.102120 L 131.564198,86.117238 L 132.456166,86.113459 L 132.996639,86.113459 L 133.212072,86.113459 L 133.219631,86.669049 L 133.219631,87.647947 L 133.219631,90.535506 L 133.227190,91.998183 L 132.584670,91.994404 L 132.010182,91.998183 L 130.611757,92.005742 Z" data-channels="93" id="electrode078" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 125.284690,92.020426 L 127.582643,92.016646 L 129.752092,92.005308 L 130.118706,90.470820 L 129.718076,89.748930 L 129.321226,89.023260 L 130.145809,87.551743 L 129.721856,86.094127 L 124.645950,86.037434 L 122.756186,85.126568 L 114.577289,81.233654 L 109.951068,78.925599 L 109.849996,86.039573 L 111.289100,86.880268 L 113.273352,86.241528 L 112.695084,88.248457 L 113.537919,89.692237 L 112.691305,91.177591 L 113.311147,93.252552 L 111.267625,92.600443 L 109.663555,93.553629 L 109.985163,100.263575 L 122.155242,93.709875 Z" data-channels="118" id="electrode001" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 76.012702,86.789994 L 75.581836,88.245112 L 76.458686,89.662435 L 75.593174,91.015506 L 76.046717,92.527317 L 74.595073,92.056071 L 73.170191,92.898905 L 71.752868,92.059850 L 70.350969,92.478183 L 69.954119,91.079758 L 70.800733,89.628420 L 69.942780,88.177081 L 70.344847,86.774510 L 71.841540,87.212935 L 73.196954,86.412042 L 74.614277,87.243538 Z" data-channels="17" id="electrode051" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 88.201678,86.899601 L 87.748135,88.392514 L 88.583410,89.809837 L 87.763253,91.174246 L 88.205458,92.636923 L 86.746560,92.213616 L 85.321678,93.018656 L 83.915694,92.209837 L 82.710025,92.610467 L 82.279158,91.053301 L 83.099316,89.624640 L 82.252702,88.165742 L 82.600418,86.858026 L 83.836324,86.514089 L 85.291442,87.356923 L 86.746560,86.502750 Z" data-channels="94" id="electrode079" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 69.904679,86.806307 L 69.485151,88.223630 L 70.305309,89.625834 L 69.500270,91.020480 L 69.927356,92.528511 L 68.468459,92.074968 L 67.043577,92.917803 L 65.626254,92.078748 L 64.197899,92.523538 L 63.801048,91.125112 L 64.640103,89.673774 L 63.789710,88.214876 L 64.209237,86.801333 L 65.714925,87.231832 L 67.070340,86.430939 L 68.487662,87.262435 Z" data-channels="25" id="electrode072" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 63.755694,86.854246 L 63.336166,88.271569 L 64.156324,89.673774 L 63.351284,91.068420 L 63.778371,92.576451 L 62.319473,92.122908 L 60.894591,92.965742 L 59.477269,92.122908 L 58.075064,92.561333 L 57.659316,91.181805 L 58.494591,89.700231 L 57.644198,88.260231 L 58.041048,86.805112 L 59.526403,87.258656 L 60.917269,86.464955 L 62.338677,87.310375 Z" data-channels="22" id="electrode084" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 82.161993,86.884483 L 81.795379,88.233774 L 82.611757,89.628420 L 81.829395,90.996609 L 82.313174,92.746530 L 80.703095,92.179601 L 79.270654,93.026215 L 77.845773,92.175821 L 76.492702,92.565112 L 76.050497,91.091097 L 76.968922,89.673774 L 76.040595,88.191832 L 76.448784,86.785848 L 77.945477,87.224273 L 79.300891,86.423380 L 80.718214,87.254876 Z" data-channels="21" id="electrode091" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 112.659001,86.880703 L 112.228135,88.305585 L 113.021359,89.732326 L 112.219064,91.123461 L 112.673212,92.605202 L 111.205217,92.142841 L 109.792131,92.987660 L 108.380576,92.153144 L 107.025434,92.556643 L 106.617067,91.170754 L 107.454448,89.762597 L 106.590036,88.294235 L 107.024383,86.874100 L 108.469247,87.306229 L 109.839473,86.510309 L 111.241984,87.336831 Z" data-channels="110" id="electrode076" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 106.558843,86.914719 L 106.127977,88.328262 L 106.955694,89.753144 L 106.154434,91.109994 L 106.598581,92.639203 L 105.139684,92.185659 L 103.714802,93.028494 L 102.297479,92.189439 L 100.906613,92.605187 L 100.491171,91.209347 L 101.322667,89.792024 L 100.481269,88.310083 L 100.889458,86.904098 L 102.386151,87.342523 L 103.741565,86.541630 L 105.158888,87.373126 Z" data-channels="102" id="electrode004" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 94.324513,86.952514 L 93.859631,88.445427 L 94.698686,89.870309 L 93.893647,91.242278 L 94.343410,92.667160 L 92.888292,92.206057 L 91.440733,93.045112 L 90.023410,92.198498 L 88.647662,92.644483 L 88.216796,91.230939 L 89.074749,89.821175 L 88.205458,88.335821 L 88.624985,86.933616 L 90.121678,87.368262 L 91.477092,86.567369 L 92.894415,87.398865 Z" data-channels="77" id="electrode080" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 100.434172,87.000147 L 100.031599,88.362278 L 100.840418,89.790939 L 100.031599,91.159128 L 100.507820,92.731412 L 98.997951,92.268809 L 97.573070,93.111643 L 96.155747,92.272588 L 94.785615,92.682278 L 94.349439,91.292496 L 95.180935,89.875174 L 94.313174,88.393232 L 94.747725,86.987248 L 96.244418,87.425673 L 97.599832,86.624780 L 99.017155,87.456276 Z" data-channels="85" id="electrode035" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 61.061061,100.871815 L 61.140329,104.121691 L 38.550334,104.044966 L 27.858051,104.082762 L 23.878209,104.044966 L 3.207972,94.615045 L 3.207972,86.606226 L 23.844193,75.362132 L 27.718209,75.430163 L 31.720728,75.430163 L 39.680413,75.464179 L 51.109705,75.430163 L 61.786870,75.430163 L 61.721836,77.525703 L 56.695536,80.156923 L 54.095221,81.513774 L 45.765143,85.391569 L 37.488457,85.371515 L 37.556712,92.155536 L 45.621521,92.338341 Z" data-channels="9" id="electrode024" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 110.124748,100.682113 L 110.202255,104.453110 L 133.935560,104.372500 L 144.627844,104.410295 L 148.607686,104.372500 L 170.984670,94.288577 L 171.173647,85.028734 L 147.647686,75.757697 L 144.767686,75.757697 L 140.765167,75.757697 L 132.805482,75.791713 L 121.376190,75.757697 L 110.251756,75.713756 L 110.138056,78.524168 L 114.306875,80.595349 L 117.088607,81.925742 L 124.783087,85.617562 L 131.363883,85.697711 L 133.635379,85.697711 L 133.642938,88.437868 L 133.642938,91.503065 L 133.646717,92.413931 L 125.421192,92.444568 Z" data-channels="109" id="electrode075" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 82.022151,98.703065 L 80.563389,98.306094 L 79.146066,99.137590 L 77.728743,98.306094 L 76.311420,98.721842 L 76.727169,97.304519 L 75.895672,95.887196 L 76.727169,94.469873 L 76.360418,93.037553 L 77.789499,92.621189 L 79.266875,93.506215 L 80.749742,92.637626 L 82.081032,93.107713 L 82.471914,94.405742 L 81.587505,95.883538 L 82.422780,97.346215 Z" data-channels="18" id="electrode047" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 88.158542,98.725742 L 86.727662,98.336451 L 85.351914,99.151087 L 83.944369,98.346047 L 82.436338,98.774876 L 82.880103,97.297081 L 82.082623,95.902435 L 82.929237,94.451097 L 82.524828,93.113144 L 83.866193,92.665723 L 85.307172,93.511094 L 86.797281,92.665058 L 88.160103,93.060231 L 87.733017,94.560703 L 88.533910,95.916117 L 87.725458,97.342435 Z" data-channels="98" id="electrode038" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 94.281615,93.100176 L 94.689997,94.478774 L 93.828265,95.936236 L 94.667320,97.339877 L 94.230025,98.846687 L 92.786245,98.423380 L 91.455851,99.224640 L 90.007162,98.333892 L 88.628765,98.801333 L 88.186560,97.391569 L 89.018056,95.913774 L 88.186791,94.490563 L 88.587190,93.109364 L 89.970497,92.659601 L 91.440733,93.540231 L 92.932263,92.665497 Z" data-channels="90" id="electrode010" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 88.158157,104.956003 L 86.676215,104.497243 L 85.258893,105.328740 L 83.841570,104.497243 L 82.434119,104.946845 L 82.839995,103.495669 L 81.957899,102.085742 L 82.762938,100.661023 L 82.392544,99.224640 L 83.889237,98.797553 L 85.359473,99.640388 L 86.784355,98.786215 L 88.156324,99.164168 L 87.708393,100.722932 L 88.509286,102.078346 L 87.677790,103.495669 Z" data-channels="106" id="electrode067" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 81.995694,104.958183 L 80.445298,104.482817 L 79.027975,105.314313 L 77.610652,104.482817 L 76.193329,104.898565 L 76.609077,103.481242 L 75.777581,102.063919 L 76.609077,100.646597 L 76.296166,99.160388 L 77.675694,98.759758 L 79.161048,99.632829 L 80.623725,98.748420 L 81.927662,99.141490 L 82.316954,100.604168 L 81.469414,102.089522 L 82.381206,103.563538 Z" data-channels="45" id="electrode016" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 94.264354,99.296345 L 94.702779,100.668314 L 93.841047,102.125775 L 94.680102,103.529416 L 94.275379,104.893931 L 92.914749,104.512199 L 91.508765,105.358813 L 90.087976,104.519652 L 88.609504,104.953338 L 88.133393,103.558704 L 89.002938,102.070624 L 88.163883,100.641963 L 88.609867,99.228420 L 89.951599,98.801333 L 91.456165,99.719652 L 92.850811,98.884377 Z" data-channels="114" id="electrode002" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 81.916324,111.054561 L 80.442308,110.642593 L 79.032234,111.472736 L 77.614911,110.641240 L 76.197589,111.056988 L 76.613337,109.639665 L 75.781841,108.222342 L 76.613337,106.805019 L 76.181526,105.332942 L 77.547334,104.932305 L 79.032234,105.803444 L 80.495221,104.943065 L 81.927662,105.377711 L 82.335405,106.752227 L 81.473673,108.218683 L 82.335405,109.692699 Z" data-channels="1" id="electrode088" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 94.226600,105.313100 L 94.643917,106.802377 L 93.782185,108.259839 L 94.621240,109.663480 L 94.215761,111.011323 L 92.875109,110.647056 L 91.446437,111.485212 L 90.027190,110.635034 L 88.606870,111.042644 L 88.107190,109.686372 L 88.968922,108.227475 L 88.107190,106.783695 L 88.606375,105.394987 L 90.041635,104.969435 L 91.508466,105.844834 L 92.978653,104.963675 Z" data-channels="89" id="electrode073" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 88.186560,111.122593 L 86.635260,110.653890 L 85.217938,111.485386 L 83.773357,110.637899 L 82.343410,111.088577 L 82.785615,109.633459 L 81.969237,108.219916 L 82.789395,106.802593 L 82.381206,105.411727 L 83.783410,104.958183 L 85.261206,105.819916 L 86.729756,104.958282 L 88.144985,105.396609 L 87.642308,106.840388 L 88.472111,108.234992 L 87.636835,109.652315 Z" data-channels="65" id="electrode059" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 82.430340,111.489207 L 83.720803,111.093422 L 85.206879,111.978263 L 86.693647,111.103695 L 88.073174,111.527002 L 87.638529,113.069049 L 88.436009,114.418341 L 87.604513,115.835664 L 87.997584,117.166057 L 86.553301,117.650196 L 85.072384,116.760110 L 83.608033,117.637175 L 82.403883,117.230309 L 81.948975,115.883599 L 82.823410,114.403223 L 81.982012,113.004797 Z" data-channels="81" id="electrode011" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 88.513727,111.505043 L 89.968845,111.093075 L 91.438704,111.974990 L 92.935185,111.099832 L 94.022211,111.401095 L 93.580532,112.969417 L 94.418362,114.407312 L 93.589633,115.791027 L 94.001601,117.189453 L 92.648530,117.658114 L 91.189633,116.766146 L 89.757192,117.635437 L 88.441916,117.162996 L 88.063737,115.877957 L 88.925696,114.407720 L 88.094200,113.001736 Z" data-channels="73" id="electrode060" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 76.231914,111.481648 L 77.554749,111.099916 L 79.036324,111.969207 L 80.501284,111.093498 L 81.984763,111.510312 L 81.519908,113.046837 L 82.327260,114.407796 L 81.493410,115.831809 L 81.948949,117.216790 L 80.441284,117.676490 L 78.995573,116.804530 L 77.549204,117.660937 L 76.217155,117.261177 L 75.785930,115.873459 L 76.602308,114.361648 L 75.842623,112.989679 Z" data-channels="5" id="electrode087" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+    <path d="M 75.778371,111.564797 L 75.392859,113.050152 L 76.123517,114.365892 L 75.326037,115.821010 L 75.881628,117.601168 L 77.601313,118.115184 L 78.994749,117.290782 L 80.381836,118.129837 L 82.161993,117.589364 L 83.654906,118.099601 L 85.072229,117.249207 L 86.504670,118.107160 L 88.209237,117.536451 L 89.797848,118.103845 L 91.184935,117.264790 L 92.594699,118.126522 L 94.536166,117.453301 L 94.034699,115.858806 L 94.907769,114.407467 L 94.034699,112.906995 L 94.401313,111.591719 L 148.690046,111.997504 L 148.478392,126.314355 L 148.609576,132.278101 L 22.493027,131.896467 L 22.549629,125.723751 L 22.740049,112.131882 L 26.694455,112.061756 Z" data-channels="33" id="electrode070" style="fill:#0000ff;stroke-width:1.36000001" inkscape:connector-curvature="0"/>
+  </g>
+  <g id="layer2-2" inkscape:groupmode="layer" inkscape:label="Connections" style="display:inline">
+    <path id="line0" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 38.247013,15.493751 L 52.333746,15.839318" inkscape:connector-curvature="0"/>
+    <path id="line1" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 38.247013,15.493751 L 30.428404,16.458974" inkscape:connector-curvature="0"/>
+    <path id="line2" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 131.820409,15.559620 L 117.819438,15.650748" inkscape:connector-curvature="0"/>
+    <path id="line3" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 131.820409,15.559620 L 140.346348,16.318507" inkscape:connector-curvature="0"/>
+    <path id="line4" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 117.819438,15.650748 L 109.427356,15.951519" inkscape:connector-curvature="0"/>
+    <path id="line5" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 117.819438,15.650748 L 140.346348,16.318507" inkscape:connector-curvature="0"/>
+    <path id="line6" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 52.333746,15.839318 L 60.261546,16.295282" inkscape:connector-curvature="0"/>
+    <path id="line7" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 52.333746,15.839318 L 30.428404,16.458974" inkscape:connector-curvature="0"/>
+    <path id="line8" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 109.427356,15.951519 L 103.274369,16.023781" inkscape:connector-curvature="0"/>
+    <path id="line9" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 103.274369,16.023781 L 97.120163,16.077018" inkscape:connector-curvature="0"/>
+    <path id="line10" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 97.120163,16.077018 L 90.956748,16.102114" inkscape:connector-curvature="0"/>
+    <path id="line11" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 90.956748,16.102114 L 84.815573,16.105607" inkscape:connector-curvature="0"/>
+    <path id="line12" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 84.815573,16.105607 L 78.677781,16.162140" inkscape:connector-curvature="0"/>
+    <path id="line13" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 84.815573,16.105607 L 84.889483,22.140352" inkscape:connector-curvature="0"/>
+    <path id="line14" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 78.677781,16.162140 L 72.544380,16.197339" inkscape:connector-curvature="0"/>
+    <path id="line15" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 78.677781,16.162140 L 84.889483,22.140352" inkscape:connector-curvature="0"/>
+    <path id="line16" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 72.544380,16.197339 L 66.380746,16.244669" inkscape:connector-curvature="0"/>
+    <path id="line17" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 66.380746,16.244669 L 60.261546,16.295282" inkscape:connector-curvature="0"/>
+    <path id="line18" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 84.889483,22.140352 L 84.920674,28.297309" inkscape:connector-curvature="0"/>
+    <path id="line19" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 84.920674,28.297309 L 84.960305,34.433060" inkscape:connector-curvature="0"/>
+    <path id="line20" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 84.960305,34.433060 L 84.997626,40.561237" inkscape:connector-curvature="0"/>
+    <path id="line21" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 84.997626,40.561237 L 85.035076,46.691812" inkscape:connector-curvature="0"/>
+    <path id="line22" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 85.035076,46.691812 L 79.022094,52.798614" inkscape:connector-curvature="0"/>
+    <path id="line23" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 85.035076,46.691812 L 85.070533,52.824671" inkscape:connector-curvature="0"/>
+    <path id="line24" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 38.764734,51.902155 L 52.643165,52.065650" inkscape:connector-curvature="0"/>
+    <path id="line25" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 38.764734,51.902155 L 30.691941,53.137121" inkscape:connector-curvature="0"/>
+    <path id="line26" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 131.608964,51.915446 L 117.709421,52.467398" inkscape:connector-curvature="0"/>
+    <path id="line27" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 131.608964,51.915446 L 140.145695,52.904144" inkscape:connector-curvature="0"/>
+    <path id="line28" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 52.643165,52.065650 L 60.623799,52.856889" inkscape:connector-curvature="0"/>
+    <path id="line29" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 52.643165,52.065650 L 30.691941,53.137121" inkscape:connector-curvature="0"/>
+    <path id="line30" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 117.709421,52.467398 L 109.561215,52.828939" inkscape:connector-curvature="0"/>
+    <path id="line31" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 117.709421,52.467398 L 140.145695,52.904144" inkscape:connector-curvature="0"/>
+    <path id="line32" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 79.022094,52.798614 L 85.070533,52.824671" inkscape:connector-curvature="0"/>
+    <path id="line33" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 79.022094,52.798614 L 72.882434,52.833259" inkscape:connector-curvature="0"/>
+    <path id="line34" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 85.070533,52.824671 L 91.122728,52.900623" inkscape:connector-curvature="0"/>
+    <path id="line35" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 85.070533,52.824671 L 85.086004,58.951938" inkscape:connector-curvature="0"/>
+    <path id="line36" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 109.561215,52.828939 L 103.416593,52.853190" inkscape:connector-curvature="0"/>
+    <path id="line37" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 72.882434,52.833259 L 66.737005,52.861299" inkscape:connector-curvature="0"/>
+    <path id="line38" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 103.416593,52.853190 L 97.278212,52.896363" inkscape:connector-curvature="0"/>
+    <path id="line39" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 60.623799,52.856889 L 66.737005,52.861299" inkscape:connector-curvature="0"/>
+    <path id="line40" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 97.278212,52.896363 L 91.122728,52.900623" inkscape:connector-curvature="0"/>
+    <path id="line41" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 85.086004,58.951938 L 85.136631,65.087335" inkscape:connector-curvature="0"/>
+    <path id="line42" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 85.136631,65.087335 L 85.169762,71.232662" inkscape:connector-curvature="0"/>
+    <path id="line43" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 85.169762,71.232662 L 85.210830,77.380191" inkscape:connector-curvature="0"/>
+    <path id="line44" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 85.210830,77.380191 L 85.251158,83.519019" inkscape:connector-curvature="0"/>
+    <path id="line45" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 85.251158,83.519019 L 85.321237,89.662684" inkscape:connector-curvature="0"/>
+    <path id="line46" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 85.251158,83.519019 L 79.244221,89.725942" inkscape:connector-curvature="0"/>
+    <path id="line47" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 39.394208,88.776974 L 53.156306,89.038873" inkscape:connector-curvature="0"/>
+    <path id="line48" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 39.394208,88.776974 L 31.309735,89.988895" inkscape:connector-curvature="0"/>
+    <path id="line49" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 53.156306,89.038873 L 60.797223,89.704460" inkscape:connector-curvature="0"/>
+    <path id="line50" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 53.156306,89.038873 L 31.309735,89.988895" inkscape:connector-curvature="0"/>
+    <path id="line51" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 131.763894,89.059185 L 117.961666,89.386876" inkscape:connector-curvature="0"/>
+    <path id="line52" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 131.763894,89.059185 L 141.274357,90.210990" inkscape:connector-curvature="0"/>
+    <path id="line53" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 117.961666,89.386876 L 109.720380,89.735059" inkscape:connector-curvature="0"/>
+    <path id="line54" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 117.961666,89.386876 L 141.274357,90.210990" inkscape:connector-curvature="0"/>
+    <path id="line55" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 73.082429,89.647975 L 66.947238,89.667977" inkscape:connector-curvature="0"/>
+    <path id="line56" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 73.082429,89.647975 L 79.244221,89.725942" inkscape:connector-curvature="0"/>
+    <path id="line57" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 85.321237,89.662684 L 79.244221,89.725942" inkscape:connector-curvature="0"/>
+    <path id="line58" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 85.321237,89.662684 L 91.356273,89.800891" inkscape:connector-curvature="0"/>
+    <path id="line59" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 85.321237,89.662684 L 85.315305,95.817106" inkscape:connector-curvature="0"/>
+    <path id="line60" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 66.947238,89.667977 L 60.797223,89.704460" inkscape:connector-curvature="0"/>
+    <path id="line61" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 79.244221,89.725942 L 79.269245,95.785320" inkscape:connector-curvature="0"/>
+    <path id="line62" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 79.244221,89.725942 L 85.315305,95.817106" inkscape:connector-curvature="0"/>
+    <path id="line63" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 109.720380,89.735059 L 103.619085,89.776373" inkscape:connector-curvature="0"/>
+    <path id="line64" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 103.619085,89.776373 L 97.491025,89.856164" inkscape:connector-curvature="0"/>
+    <path id="line65" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 91.356273,89.800891 L 97.491025,89.856164" inkscape:connector-curvature="0"/>
+    <path id="line66" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 91.356273,89.800891 L 91.439840,95.847448" inkscape:connector-curvature="0"/>
+    <path id="line67" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 79.269245,95.785320 L 85.315305,95.817106" inkscape:connector-curvature="0"/>
+    <path id="line68" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 79.269245,95.785320 L 79.175707,101.951879" inkscape:connector-curvature="0"/>
+    <path id="line69" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 85.315305,95.817106 L 91.439840,95.847448" inkscape:connector-curvature="0"/>
+    <path id="line70" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 85.315305,95.817106 L 85.253103,101.947710" inkscape:connector-curvature="0"/>
+    <path id="line71" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 91.439840,95.847448 L 91.412621,102.003538" inkscape:connector-curvature="0"/>
+    <path id="line72" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 85.253103,101.947710 L 79.175707,101.951879" inkscape:connector-curvature="0"/>
+    <path id="line73" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 85.253103,101.947710 L 91.412621,102.003538" inkscape:connector-curvature="0"/>
+    <path id="line74" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 85.253103,101.947710 L 85.230029,108.124451" inkscape:connector-curvature="0"/>
+    <path id="line75" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 79.175707,101.951879 L 79.154119,108.105161" inkscape:connector-curvature="0"/>
+    <path id="line76" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 91.412621,102.003538 L 91.386408,108.119471" inkscape:connector-curvature="0"/>
+    <path id="line77" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 79.154119,108.105161 L 85.230029,108.124451" inkscape:connector-curvature="0"/>
+    <path id="line78" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 79.154119,108.105161 L 78.973402,114.381935" inkscape:connector-curvature="0"/>
+    <path id="line79" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 91.386408,108.119471 L 85.230029,108.124451" inkscape:connector-curvature="0"/>
+    <path id="line80" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 91.386408,108.119471 L 91.151512,114.367440" inkscape:connector-curvature="0"/>
+    <path id="line81" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 85.230029,108.124451 L 85.111326,114.363639" inkscape:connector-curvature="0"/>
+    <path id="line82" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 85.230029,108.124451 L 91.151512,114.367440" inkscape:connector-curvature="0"/>
+    <path id="line83" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 85.230029,108.124451 L 78.973402,114.381935" inkscape:connector-curvature="0"/>
+    <path id="line84" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 85.111326,114.363639 L 91.151512,114.367440" inkscape:connector-curvature="0"/>
+    <path id="line85" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 85.111326,114.363639 L 78.973402,114.381935" inkscape:connector-curvature="0"/>
+    <path id="line86" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 85.111326,114.363639 L 85.867047,122.278456" inkscape:connector-curvature="0"/>
+    <path id="line87" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 91.151512,114.367440 L 85.867047,122.278456" inkscape:connector-curvature="0"/>
+    <path id="line88" style="stroke:#000000;stroke-width:0.13600001;fill:none" d="M 78.973402,114.381935 L 85.867047,122.278456" inkscape:connector-curvature="0"/>
+  </g>
+</svg>
