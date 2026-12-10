@@ -882,6 +882,12 @@ function toggleElectrode(id) {
                     <td>${step.voltage} V</td>
                     <td>${step.frequency} Hz</td>
                     <td>${step.label || "-"}</td>
+                    <td>${
+                        {
+                            level: "arrival (level)",
+                            plateau: "arrival (settles)"
+                        }[step.doneRule] || "full time"
+                    }</td>
                     <td>${step.electrodes.join(", ")}</td>
                 `;
 

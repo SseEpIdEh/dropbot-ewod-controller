@@ -7,8 +7,8 @@ Why it exists
 * A protocol step used to be "electrodes on for N seconds", timed in the
   browser.  Here the step is timed on the computer that talks to DropBot,
   with a monotonic clock, and it can end early when the droplet has arrived.
-* Arrival is read with ``measure_capacitance()``, which measures the
-  electrodes that are ON right now without switching anything.  (The older
+* Arrival is read with the firmware's ``capacitance()`` routine, which
+  measures the electrodes that are ON right now without switching anything.  (The older
   "Measure Passive" button uses ``channel_capacitances()``, which switches
   every other electrode off and drives the measured one alone for a moment.)
 * Every DropBot call goes through one lock, so two requests cannot talk to
@@ -130,6 +130,78 @@ def all_off(proxy):
         proxy.turn_off_all_channels()
 
 
+# Samples per capacitance reading.
+CAP_SAMPLES = 50
+
+# Which way of reading capacitance works on this DropBot and this Python
+# environment.  Chosen on the first reading and then kept, so every reading
+# in a session is taken the same way.
+_cap_method = {"name": None, "proxy_id": None}
+
+
+def _cap_firmware(proxy):
+    """Firmware routine; the one channel_capacitances() uses internally."""
+    return float(proxy.capacitance(CAP_SAMPLES))
+
+
+def _cap_library_percentile(proxy):
+    """Library routine, percentile method.
+
+    The library's default method ("filtered_mean") fails with newer
+    pandas/numpy ("invalid index to scalar variable"), so it is not used.
+    """
+    return float(proxy.measure_capacitance(
+        n_samples=CAP_SAMPLES, amplitude="percentile_difference"))
+
+
+def _cap_manual(proxy):
+    """The library's filtered-mean formula, written with plain numpy."""
+    volts = (np.asarray(proxy.analog_reads_simple(11, CAP_SAMPLES),
+                        dtype=float) * 3.3 / 2 ** 16)
+    v_abs = np.abs(volts - volts.mean())
+    kept = v_abs[v_abs < v_abs.mean() * 1.5]
+    amplitude = float(kept.mean()) if kept.size else float(v_abs.mean())
+    return amplitude / float(proxy.measure_voltage()) * float(proxy.config.C16)
+
+
+_CAP_METHODS = [
+    ("firmware", _cap_firmware),
+    ("library_percentile", _cap_library_percentile),
+    ("manual_filtered_mean", _cap_manual),
+]
+
+
+def capacitance_method():
+    return _cap_method["name"]
+
+
+def read_once(proxy):
+    """One capacitance reading in farads, of the electrodes that are ON."""
+    if _cap_method["proxy_id"] != id(proxy):
+        _cap_method["name"] = None
+        _cap_method["proxy_id"] = id(proxy)
+
+    chosen = _cap_method["name"]
+    if chosen is not None:
+        return dict(_CAP_METHODS)[chosen](proxy)
+
+    errors = []
+    for name, method in _CAP_METHODS:
+        try:
+            value = method(proxy)
+            if not np.isfinite(value):
+                raise ValueError("reading is not a finite number")
+        except Exception as error:
+            errors.append("%s: %r" % (name, error))
+            continue
+        _cap_method["name"] = name
+        print("Capacitance method in use:", name)
+        return value
+
+    raise RuntimeError(
+        "No capacitance method worked. " + " | ".join(errors))
+
+
 def read_pf(proxy, n=1):
     """Capacitance of the electrodes that are ON now, in pF.
 
@@ -139,7 +211,7 @@ def read_pf(proxy, n=1):
     values = []
     with dropbot_lock:
         for _ in range(max(1, int(n))):
-            values.append(float(proxy.measure_capacitance()) * 1e12)
+            values.append(read_once(proxy) * 1e12)
     mean = float(np.mean(values))
     std = float(np.std(values, ddof=1)) if len(values) > 1 else 0.0
     return mean, std, values
@@ -559,6 +631,7 @@ def create_runner(get_proxy):
         response.update({
             "ok": True,
             "note": note,
+            "capacitance_method": capacitance_method(),
             "readings": [[round(t, 4), round(c, 3)] for t, c in readings],
         })
         return jsonify(response)
@@ -614,7 +687,8 @@ def create_runner(get_proxy):
         save_calibration(store)
 
         result = {"ok": True, "channels": channels, "state": state,
-                  "mean_pf": mean, "std_pf": std, "n": n}
+                  "mean_pf": mean, "std_pf": std, "n": n,
+                  "capacitance_method": capacitance_method()}
         if "empty" in entry and "covered" in entry:
             step = entry["covered"]["mean_pf"] - entry["empty"]["mean_pf"]
             noise = max(entry["covered"]["std_pf"],
@@ -645,6 +719,7 @@ def create_runner(get_proxy):
             print("In-place capacitance error:", repr(error))
             return _error(str(error), 500)
         return jsonify({"ok": True, "mean_pf": mean, "std_pf": std,
-                        "n": n, "values_pf": values})
+                        "n": n, "values_pf": values,
+                        "capacitance_method": capacitance_method()})
 
     return bp

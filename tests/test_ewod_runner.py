@@ -53,7 +53,11 @@ class FakeProxy:
         self.states = [0] * self.number_of_channels
         self.t_on = None
 
-    def measure_capacitance(self):
+    def capacitance(self, n_samples):
+        """Firmware routine on the real DropBot."""
+        return self._read()
+
+    def _read(self):
         time.sleep(self.read_s)
         noise = self.rng.gauss(0, 0.01)
         if self.t_on is None:
@@ -223,3 +227,29 @@ def test_watchdog_switches_off_when_no_command_follows(rig, monkeypatch):
     assert proxy.states[32] == 1
     time.sleep(0.4)
     assert not any(proxy.states)
+
+
+class LibraryOnlyProxy(FakeProxy):
+    """No firmware routine, and the library's default method is broken,
+    as it is with newer pandas/numpy on the real setup."""
+
+    capacitance = None
+
+    def measure_capacitance(self, n_samples=50, amplitude="filtered_mean"):
+        if amplitude == "filtered_mean":
+            raise IndexError("invalid index to scalar variable.")
+        return self._read()
+
+
+def test_reading_falls_back_when_the_first_method_fails(tmp_path, monkeypatch):
+    monkeypatch.setattr(ewod_runner, "RUNS_DIR", tmp_path / "runs")
+    monkeypatch.setattr(ewod_runner, "CAL_FILE", tmp_path / "cal.json")
+    ewod_runner.stop_event.clear()
+    proxy = LibraryOnlyProxy()
+    app = Flask(__name__)
+    app.register_blueprint(ewod_runner.create_runner(lambda: proxy))
+    result = step(app.test_client(), done_rule="fixed",
+                  duration=0.2).get_json()
+    ewod_runner.cancel_watchdog()
+    assert result["ok"] and result["n_readings"] > 3
+    assert result["capacitance_method"] == "library_percentile"
