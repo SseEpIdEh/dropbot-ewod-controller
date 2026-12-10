@@ -67,6 +67,73 @@ document.addEventListener("DOMContentLoaded", () => {
     const durationInput =
         document.getElementById("step-duration");
 
+    // Arrival-based step settings (all optional in the page).
+    const doneRuleInput =
+        document.getElementById("step-done-rule");
+
+    const minTimeInput =
+        document.getElementById("step-min-time");
+
+    const arrivalInput =
+        document.getElementById("step-arrival-level");
+
+    const calibrateEmptyButton =
+        document.getElementById("calibrate-empty");
+
+    const calibrateCoveredButton =
+        document.getElementById("calibrate-covered");
+
+    const calibrationStatus =
+        document.getElementById("calibration-status");
+
+
+    function readStepExtras() {
+
+        const rule =
+            doneRuleInput ? doneRuleInput.value : "fixed";
+
+        const minTime =
+            minTimeInput ? Number(minTimeInput.value) : 0.1;
+
+        const arrival =
+            arrivalInput ? Number(arrivalInput.value) : 80;
+
+        return {
+            doneRule:
+                ["fixed", "level", "plateau"].includes(rule)
+                    ? rule
+                    : "fixed",
+            minTime:
+                Number.isFinite(minTime) && minTime >= 0
+                    ? minTime
+                    : 0.1,
+            arrival:
+                Number.isFinite(arrival) &&
+                arrival > 0 &&
+                arrival <= 100
+                    ? arrival
+                    : 80
+        };
+    }
+
+
+    function fillStepExtras(step) {
+
+        if (doneRuleInput) {
+            doneRuleInput.value = step.doneRule || "fixed";
+        }
+
+        if (minTimeInput) {
+            minTimeInput.value =
+                Number.isFinite(step.minTime) ? step.minTime : 0.1;
+        }
+
+        if (arrivalInput) {
+            arrivalInput.value =
+                Number.isFinite(step.arrival) ? step.arrival : 80;
+        }
+    }
+
     const voltageInput =
         document.getElementById("step-voltage");
 
@@ -556,6 +623,8 @@ function toggleElectrode(id) {
 
             duration: duration,
 
+            ...readStepExtras(),
+
             voltage: voltage,
 
             frequency: frequency,
@@ -638,6 +707,8 @@ function toggleElectrode(id) {
         protocol[selectedRowIndex] = {
 
             duration: duration,
+
+            ...readStepExtras(),
 
             voltage: voltage,
 
@@ -758,6 +829,8 @@ function toggleElectrode(id) {
 
         labelInput.value =
             step.label || "";
+
+        fillStepExtras(step);
 
         setSelectedElectrodes(
             step.electrodes
@@ -887,6 +960,8 @@ function toggleElectrode(id) {
         labelInput.value =
             step.label || "";
 
+        fillStepExtras(step);
+
 
         if (running) {
 
@@ -1015,6 +1090,134 @@ function toggleElectrode(id) {
     }
 
 
+    function channelsForElectrodes(ids) {
+
+        const channels = [];
+
+        ids.forEach((electrodeId) => {
+
+            const path =
+                electrodePaths.get(electrodeId);
+
+            if (!path) {
+                return;
+            }
+
+            const channelText =
+                path.getAttribute("data-channels");
+
+            if (!channelText) {
+                return;
+            }
+
+            channelText
+                .split(/[,\s]+/)
+                .filter(Boolean)
+                .forEach((channel) => {
+
+                    const number = Number(channel);
+
+                    if (Number.isFinite(number)) {
+                        channels.push(number);
+                    }
+                });
+        });
+
+        return [...new Set(channels)];
+    }
+
+
+    async function postJson(url, body) {
+
+        const response = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body || {})
+        });
+
+        let result = {};
+
+        try {
+            result = await response.json();
+        } catch (error) {
+            result = {};
+        }
+
+        if (!response.ok || result.ok === false) {
+
+            const failure = new Error(
+                result.error || `HTTP ${response.status}`
+            );
+
+            failure.result = result;
+
+            throw failure;
+        }
+
+        return result;
+    }
+
+
+    function hardwareModeOn() {
+
+        const realtimeMode =
+            document.getElementById("realtime-mode");
+
+        return Boolean(realtimeMode && realtimeMode.checked);
+    }
+
+
+    function describeStepResult(result) {
+
+        const seconds =
+            Number(result.actual_duration_s).toFixed(2);
+
+        if (result.end_reason === "arrived") {
+            return `arrived in ${Number(result.arrival_time_s).toFixed(2)} s`;
+        }
+
+        if (result.end_reason === "max_time") {
+            return `not arrived after ${seconds} s`;
+        }
+
+        if (result.end_reason === "stopped") {
+            return `stopped at ${seconds} s`;
+        }
+
+        return `held ${seconds} s`;
+    }
+
+
+    // The run that is currently being logged by Flask, if any.
+    let activeRunId = null;
+
+    // Results of the last run, one entry per step, for inspection in the
+    // browser console: window.ewodLastRun
+    window.ewodLastRun = [];
+
+
+    // Simulation only: highlight the step for its duration.
+    async function waitSimulatedStep(step) {
+
+        const totalMs = step.duration * 1000;
+
+        const interval = 50;
+
+        let elapsed = 0;
+
+        while (elapsed < totalMs) {
+
+            if (stopRequested) {
+                break;
+            }
+
+            await sleep(interval);
+
+            elapsed += interval;
+        }
+    }
+
+
     async function runProtocol() {
 
         if (
@@ -1033,10 +1236,45 @@ function toggleElectrode(id) {
 
         selectedRowIndex = -1;
 
+        // Realtime Mode ON  -> the steps drive the DropBot hardware.
+        // Realtime Mode OFF -> the steps are only highlighted (simulation).
+        const hardware = hardwareModeOn();
+
+        let failure = "";
+
+        activeRunId = null;
+
+        window.ewodLastRun = [];
+
+        if (hardware) {
+
+            try {
+
+                // Let any queued manual command finish first.
+                await manualCommandQueue;
+
+                const started = await postJson(
+                    "/api/run/start",
+                    {
+                        client_time_ms: Date.now(),
+                        protocol: protocol,
+                        meta: { page: window.location.href }
+                    }
+                );
+
+                activeRunId = started.run_id;
+
+            } catch (error) {
+
+                failure =
+                    `Could not start the run: ${error.message}`;
+            }
+        }
+
 
         for (
             let i = 0;
-            i < protocol.length;
+            i < protocol.length && !failure;
             i++
         ) {
 
@@ -1049,34 +1287,143 @@ function toggleElectrode(id) {
                 true
             );
 
-            const totalMs =
-                protocol[i].duration *
-                1000;
+            const step = protocol[i];
 
-            const interval = 50;
+            if (!hardware) {
 
-            let elapsed = 0;
+                await waitSimulatedStep(step);
 
+                continue;
+            }
 
-            while (
-                elapsed < totalMs
-            ) {
+            const channels =
+                channelsForElectrodes(step.electrodes);
+
+            if (channels.length === 0) {
+
+                failure =
+                    `Step ${i + 1}: no DropBot channel is mapped ` +
+                    "to its electrodes.";
+
+                break;
+            }
+
+            const rule = step.doneRule || "fixed";
+
+            try {
+
+                const result = await postJson(
+                    "/api/dropbot/step",
+                    {
+                        run_id: activeRunId,
+                        step_index: i,
+                        label: step.label || "",
+                        channels: channels,
+                        voltage: step.voltage,
+                        frequency: step.frequency,
+                        duration: step.duration,
+                        done_rule: rule,
+                        min_time:
+                            Number.isFinite(step.minTime)
+                                ? step.minTime
+                                : 0.1,
+                        arrival_fraction:
+                            (Number.isFinite(step.arrival)
+                                ? step.arrival
+                                : 80) / 100,
+                        realtime_mode: true,
+                        client_time_ms: Date.now()
+                    }
+                );
+
+                window.ewodLastRun.push(result);
+
+                currentStepDisplay.textContent =
+                    `${i + 1} / ${protocol.length} - ` +
+                    describeStepResult(result);
+
+                if (result.note) {
+                    console.warn(`Step ${i + 1}: ${result.note}`);
+                }
+
+                if (result.end_reason === "stopped") {
+
+                    stopRequested = true;
+
+                    break;
+                }
+
+                // With a calibrated level, "not arrived" is a real
+                // failure: stop here so the protocol does not continue
+                // with a droplet in the wrong place.
+                if (
+                    result.done_rule_used === "level" &&
+                    !result.arrived
+                ) {
+
+                    failure =
+                        `Step ${i + 1}: the droplet did not arrive ` +
+                        `within ${step.duration} s.`;
+
+                    break;
+                }
+
+            } catch (error) {
 
                 if (stopRequested) {
                     break;
                 }
 
-                await sleep(interval);
+                failure =
+                    `Step ${i + 1}: ${error.message}`;
 
-                elapsed += interval;
-            }
-
-
-            if (stopRequested) {
                 break;
             }
         }
 
+
+        if (hardware) {
+
+            // Always end with every electrode off.
+            try {
+
+                await postJson(
+                    "/api/dropbot/stop",
+                    { run_id: activeRunId }
+                );
+
+            } catch (error) {
+
+                console.error("Stop command failed:", error);
+
+                failure = failure ||
+                    `Could not switch the electrodes off: ${error.message}`;
+            }
+
+            if (activeRunId) {
+
+                try {
+
+                    await postJson(
+                        "/api/run/end",
+                        {
+                            run_id: activeRunId,
+                            reason: failure
+                                ? "failed"
+                                : (stopRequested ? "stopped" : "finished"),
+                            notes: failure,
+                            client_time_ms: Date.now()
+                        }
+                    );
+
+                } catch (error) {
+
+                    console.error("Could not close the run log:", error);
+                }
+            }
+        }
+
+        activeRunId = null;
 
         protocolRunning = false;
 
@@ -1085,7 +1432,12 @@ function toggleElectrode(id) {
         clearRunningElectrodes();
 
 
-        if (stopRequested) {
+        if (failure) {
+
+            currentStepDisplay.textContent =
+                `Failed: ${failure}`;
+
+        } else if (stopRequested) {
 
             currentStepDisplay.textContent =
                 "Stopped";
@@ -1093,10 +1445,17 @@ function toggleElectrode(id) {
         } else {
 
             currentStepDisplay.textContent =
-                "Finished";
+                hardware ? "Finished" : "Finished (simulation)";
         }
 
         renderProtocol();
+
+        if (failure) {
+
+            // renderProtocol() may rewrite the display; keep the reason.
+            currentStepDisplay.textContent =
+                `Failed: ${failure}`;
+        }
     }
 
 
@@ -1108,6 +1467,120 @@ function toggleElectrode(id) {
         }
 
         clearRunningElectrodes();
+
+        // Switch the hardware off now. The running step sees this within
+        // one capacitance reading and returns.
+        postJson(
+            "/api/dropbot/stop",
+            { run_id: activeRunId }
+        ).catch((error) => {
+
+            console.error("Stop command failed:", error);
+
+            currentStepDisplay.textContent =
+                `Stop not confirmed: ${error.message}`;
+        });
+    }
+
+
+    // =========================================================
+    // CAPACITANCE CALIBRATION FOR THE "LEVEL" RULE
+    // =========================================================
+
+    async function calibrateSelected(state) {
+
+        if (!calibrationStatus) {
+            return;
+        }
+
+        if (protocolRunning) {
+
+            calibrationStatus.textContent =
+                "Stop the protocol first.";
+
+            return;
+        }
+
+        const channels =
+            channelsForElectrodes(Array.from(selectedElectrodes));
+
+        if (channels.length === 0) {
+
+            calibrationStatus.textContent =
+                "Select the target electrode first.";
+
+            return;
+        }
+
+        if (!hardwareModeOn()) {
+
+            calibrationStatus.textContent =
+                "Turn Realtime Mode ON to calibrate.";
+
+            return;
+        }
+
+        calibrationStatus.textContent = "Measuring...";
+
+        try {
+
+            await manualCommandQueue;
+
+            const result = await postJson(
+                "/api/dropbot/calibrate",
+                {
+                    channels: channels,
+                    state: state,
+                    voltage: Number(voltageInput.value),
+                    frequency: Number(frequencyInput.value),
+                    realtime_mode: true,
+                    n: 20
+                }
+            );
+
+            let text =
+                `${state}: ${result.mean_pf.toFixed(2)} pF ` +
+                `(noise ${result.std_pf.toFixed(3)} pF)`;
+
+            if (Number.isFinite(result.step_pf)) {
+
+                text +=
+                    `. Step ${result.step_pf.toFixed(2)} pF`;
+
+                if (Number.isFinite(result.step_over_noise)) {
+
+                    text +=
+                        `, ${result.step_over_noise.toFixed(0)}x the noise`;
+                }
+            }
+
+            calibrationStatus.textContent = text;
+
+            // The measurement ends with every electrode off.
+            setSelectedElectrodes([]);
+
+        } catch (error) {
+
+            calibrationStatus.textContent =
+                `Calibration failed: ${error.message}`;
+        }
+    }
+
+
+    if (calibrateEmptyButton) {
+
+        calibrateEmptyButton.addEventListener(
+            "click",
+            () => calibrateSelected("empty")
+        );
+    }
+
+    if (calibrateCoveredButton) {
+
+        calibrateCoveredButton.addEventListener(
+            "click",
+            () => calibrateSelected("covered")
+        );
     }
 
 

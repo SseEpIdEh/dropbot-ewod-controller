@@ -176,6 +176,86 @@
 
                 </label>
 
+
+                <label>
+
+                    Step ends
+
+                    <select id="step-done-rule">
+
+                        <option value="fixed">
+                            After the full duration
+                        </option>
+
+                        <option value="level">
+                            On arrival (calibrated level)
+                        </option>
+
+                        <option value="plateau">
+                            On arrival (capacitance settles)
+                        </option>
+
+                    </select>
+
+                </label>
+
+
+                <label>
+
+                    Min time (s)
+
+                    <input
+                        id="step-min-time"
+                        type="number"
+                        value="0.1"
+                        min="0"
+                        step="0.05">
+
+                </label>
+
+
+                <label>
+
+                    Arrival level (%)
+
+                    <input
+                        id="step-arrival-level"
+                        type="number"
+                        value="80"
+                        min="1"
+                        max="100"
+                        step="5">
+
+                </label>
+
+            </div>
+
+
+            <!-- Arrival calibration: select the target electrode, then
+                 measure it once empty and once covered by the droplet.
+                 With an arrival rule, Duration is the maximum time. -->
+            <div class="protocol-actions">
+
+                <button
+                    id="calibrate-empty"
+                    type="button">
+
+                    Calibrate empty
+
+                </button>
+
+                <button
+                    id="calibrate-covered"
+                    type="button">
+
+                    Calibrate covered
+
+                </button>
+
+                <span id="calibration-status">
+                    Arrival level not calibrated in this session.
+                </span>
+
             </div>
 
 

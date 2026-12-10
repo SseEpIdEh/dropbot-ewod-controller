@@ -3,9 +3,20 @@ from pathlib import Path
 from dropbot import SerialProxy
 import time
 import numpy as np
+from ewod_runner import (
+    create_runner,
+    hardware_route,
+    stop_event,
+)
+
 app = Flask(__name__)
 DROPBOT_PORT = "/dev/cu.usbmodem39414101"
 dropbot_proxy = None
+
+# Arrival-based steps, Stop, calibration and run logging (ewod_runner.py).
+app.register_blueprint(
+    create_runner(lambda: dropbot_proxy)
+)
 @app.route("/")
 def index():
     svg_path = Path(app.root_path) / "static" / "chip" / "ewod-chip.svg"
@@ -17,6 +28,7 @@ def index():
     )
 
 @app.post("/api/dropbot/realtime")
+@hardware_route()
 def dropbot_realtime():
 
     global dropbot_proxy
@@ -123,7 +135,9 @@ def dropbot_realtime():
         print("ACTUATION ON")
 
         # Keep electrode ON for requested time.
-        time.sleep(duration)
+        # Stop (/api/dropbot/stop) ends this wait early.
+        stop_event.clear()
+        stop_event.wait(duration)
 
         # Then turn everything OFF.
         dropbot_proxy.turn_off_all_channels()
@@ -161,6 +175,7 @@ def dropbot_realtime():
         }), 500
 
 @app.post("/api/dropbot/manual")
+@hardware_route(off_is_stop=True)
 def dropbot_manual():
     global dropbot_proxy
 
@@ -307,6 +322,7 @@ def dropbot_manual():
             "error": str(error)
         }), 500
 @app.post("/api/dropbot/connect")
+@hardware_route()
 def dropbot_connect():
 
     global dropbot_proxy
@@ -367,6 +383,7 @@ def dropbot_connect():
 
 
 @app.post("/api/dropbot/capacitance")
+@hardware_route()
 def dropbot_capacitance():
     global dropbot_proxy
 
@@ -476,6 +493,26 @@ def dropbot_capacitance():
             # Brief settling time before sensing.
             time.sleep(0.10)
 
+        if mode != "active":
+
+            # channel_capacitances() reports 0 for a disabled channel.
+            # Enable the measured channels so a real value comes back.
+            # Note: this call drives each measured electrode alone for a
+            # moment, with all other electrodes off. It is not truly
+            # passive. Use /api/dropbot/capacitance/inplace to read the
+            # electrodes that are already on without switching anything.
+            passive_mask = np.ones(
+                number_of_channels,
+                dtype=np.uint8
+            )
+
+            for channel in channels:
+                passive_mask[channel] = 0
+
+            dropbot_proxy.set_disabled_channels_mask(
+                passive_mask
+            )
+
         measurements = (
             dropbot_proxy.channel_capacitances(
                 channels
@@ -538,6 +575,7 @@ def dropbot_capacitance():
 
 
 @app.post("/api/dropbot/disconnect")
+@hardware_route(preempt=True)
 def dropbot_disconnect():
     global dropbot_proxy
 
