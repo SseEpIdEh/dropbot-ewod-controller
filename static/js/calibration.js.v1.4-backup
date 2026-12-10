@@ -1,0 +1,1053 @@
+/* EWOD Camera Calibration V1.2 — experimental precision edge check
+ * Four-point SVG -> displayed-camera homography + local image registration.
+ * Calibration never changes hardware actuation.
+ * V1.4: added independent vertical/horizontal scaling and button nudges.
+ * V1.3: interactive translation, scale, rotation and four-anchor perspective adjustment.
+ */
+(() => {
+    "use strict";
+
+    const STORAGE_KEY = "ewod.cameraCalibration.v1";
+    const SNAPSHOT_WIDTH = 480;
+    const TEMPLATE_RADIUS = 22;
+    const TEMPLATE_STEP = 2;
+    const SEARCH_RADIUS = 37;
+    const PRECISION_WIDTH = 960; // 2x landmark-matching detail
+
+    function solveHomography(src, dst) {
+        if (src.length !== 4 || dst.length !== 4) return null;
+        const matrix = [];
+        for (let i = 0; i < 4; i++) {
+            const { x, y } = src[i];
+            const { x: u, y: v } = dst[i];
+            if (![x, y, u, v].every(Number.isFinite)) return null;
+            matrix.push([x, y, 1, 0, 0, 0, -u*x, -u*y, u]);
+            matrix.push([0, 0, 0, x, y, 1, -v*x, -v*y, v]);
+        }
+        for (let c = 0; c < 8; c++) {
+            let pivot = c;
+            for (let r = c + 1; r < 8; r++) {
+                if (Math.abs(matrix[r][c]) > Math.abs(matrix[pivot][c])) pivot = r;
+            }
+            if (Math.abs(matrix[pivot][c]) < 1e-9) return null;
+            [matrix[c], matrix[pivot]] = [matrix[pivot], matrix[c]];
+            const divisor = matrix[c][c];
+            for (let j = c; j <= 8; j++) matrix[c][j] /= divisor;
+            for (let r = 0; r < 8; r++) {
+                if (r === c) continue;
+                const factor = matrix[r][c];
+                for (let j = c; j <= 8; j++) matrix[r][j] -= factor * matrix[c][j];
+            }
+        }
+        const h = matrix.map(row => row[8]);
+        return [[h[0], h[1], h[2]], [h[3], h[4], h[5]], [h[6], h[7], 1]];
+    }
+
+    function project(H, x, y) {
+        const w = H[2][0]*x + H[2][1]*y + H[2][2];
+        if (!Number.isFinite(w) || Math.abs(w) < 1e-9) return null;
+        const px = (H[0][0]*x + H[0][1]*y + H[0][2]) / w;
+        const py = (H[1][0]*x + H[1][1]*y + H[1][2]) / w;
+        return Number.isFinite(px) && Number.isFinite(py) ? {x: px, y: py} : null;
+    }
+
+    function distance(a, b) {
+        return Math.hypot(a.x - b.x, a.y - b.y);
+    }
+
+    function init() {
+        const video = document.getElementById("camera-feed");
+        const overlay = document.querySelector("canvas.vision-overlay");
+        const row = document.querySelector(".vision-control-row");
+        const visionStatus = document.getElementById("vision-status");
+        if (!video || !overlay || !row) {
+            console.warn("Calibration controls: camera or vision panel not available.");
+            return;
+        }
+
+        let H = null;
+        let reference = null;
+        let lastCameraPoints = null;
+        let lastSvgPoints = null;
+        let adjustSession = null; // Unsaved, preview-only manual alignment.
+        window.ewodAlignmentQuality = {passed:false, reason:"Not checked this session"};
+        window.ewodCalibrationReady = false;
+
+        const panel = document.createElement("div");
+        panel.className = "camera-calibration-tools";
+        panel.innerHTML = `
+          <button type="button" id="save-camera-calibration">Save Reference</button>
+          <button type="button" id="auto-camera-calibration" disabled>Auto Calibrate</button>
+          <button type="button" id="precision-camera-calibration" disabled>Precision Align + Check</button>
+          <button type="button" id="restore-camera-calibration">Restore Reference</button>
+          <button type="button" id="clear-camera-calibration">Reset Saved</button>
+          <div class="ewod-manual-alignment" style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:5px 0;">
+            <button type="button" id="ewod-adjust-overlay" disabled>Adjust Overlay</button>
+            <button type="button" id="ewod-scale-down" disabled>Smaller −</button>
+            <button type="button" id="ewod-scale-up" disabled>Larger +</button>
+            <button type="button" id="ewod-nudge-up" disabled>Move ↑</button>
+            <button type="button" id="ewod-nudge-down" disabled>Move ↓</button>
+            <button type="button" id="ewod-height-down" disabled>Shorter ↕</button>
+            <button type="button" id="ewod-height-up" disabled>Taller ↕</button>
+            <button type="button" id="ewod-width-down" disabled>Narrower ↔</button>
+            <button type="button" id="ewod-width-up" disabled>Wider ↔</button>
+            <button type="button" id="ewod-rotate-left" disabled>Rotate ↶</button>
+            <button type="button" id="ewod-rotate-right" disabled>Rotate ↷</button>
+            <button type="button" id="ewod-save-adjust" disabled>Save Alignment</button>
+            <button type="button" id="ewod-cancel-adjust" disabled>Cancel Adjust</button>
+          </div>
+          <small id="ewod-adjust-hint" style="display:none;">Drag any empty camera area to move the entire magenta overlay, including up/down. Move ↑/↓ nudges by 4 camera pixels; Taller/Shorter changes only its height; Wider/Narrower changes only its width. Drag cyan 1–4 handles for perspective. Save only on an EMPTY chip; run Precision Align + Check afterward.</small>
+          <span id="camera-calibration-message" role="status" aria-live="polite">Calibrate 4 Points to start.</span>
+        `;
+        row.insertAdjacentElement("afterend", panel);
+        const saveButton = panel.querySelector("#save-camera-calibration");
+        const autoButton = panel.querySelector("#auto-camera-calibration");
+        const resetButton = panel.querySelector("#clear-camera-calibration");
+        const precisionButton = panel.querySelector("#precision-camera-calibration");
+        const restoreButton = panel.querySelector("#restore-camera-calibration");
+        const message = panel.querySelector("#camera-calibration-message");
+        const adjustButton = panel.querySelector("#ewod-adjust-overlay");
+        const scaleDownButton = panel.querySelector("#ewod-scale-down");
+        const scaleUpButton = panel.querySelector("#ewod-scale-up");
+        const nudgeUpButton = panel.querySelector("#ewod-nudge-up");
+        const nudgeDownButton = panel.querySelector("#ewod-nudge-down");
+        const heightDownButton = panel.querySelector("#ewod-height-down");
+        const heightUpButton = panel.querySelector("#ewod-height-up");
+        const widthDownButton = panel.querySelector("#ewod-width-down");
+        const widthUpButton = panel.querySelector("#ewod-width-up");
+        const rotateLeftButton = panel.querySelector("#ewod-rotate-left");
+        const rotateRightButton = panel.querySelector("#ewod-rotate-right");
+        const saveAdjustButton = panel.querySelector("#ewod-save-adjust");
+        const cancelAdjustButton = panel.querySelector("#ewod-cancel-adjust");
+        const adjustHint = panel.querySelector("#ewod-adjust-hint");
+
+        function report(text, kind = "info") {
+            message.textContent = text;
+            message.dataset.state = kind;
+            if (visionStatus) visionStatus.textContent = text;
+            console.log("EWOD calibration:", text);
+        }
+
+        function videoIdentity() {
+            return video.srcObject?.getVideoTracks?.()[0]?.label || "";
+        }
+
+        // The camera is CSS-zoomed/panned while the canvas stays untransformed.
+        // Camera clicks and previews are expressed in overlay (display) pixels.
+        function transformSignature() {
+            const computed = getComputedStyle(video);
+            const styleOrigin = computed.transformOrigin.split(/\s+/);
+            const width = video.clientWidth || video.getBoundingClientRect().width;
+            const height = video.clientHeight || video.getBoundingClientRect().height;
+            const originX = parseFloat(styleOrigin[0]) / Math.max(1, width);
+            const originY = parseFloat(styleOrigin[1]) / Math.max(1, height);
+            const zoom = Number(document.getElementById("camera-zoom")?.value || 1);
+            return {
+                width: video.videoWidth,
+                height: video.videoHeight,
+                camera: videoIdentity(),
+                zoom,
+                originX: Number.isFinite(originX) ? originX : 0.5,
+                originY: Number.isFinite(originY) ? originY : 0.5
+            };
+        }
+
+        function sameView(a, b) {
+            return !!a && !!b && a.width === b.width && a.height === b.height &&
+                a.camera === b.camera && Math.abs(a.zoom - b.zoom) < 0.005 &&
+                Math.abs(a.originX - b.originX) < 0.005 &&
+                Math.abs(a.originY - b.originY) < 0.005;
+        }
+
+        // Returns the region actually visible to the operator after CSS zoom/pan,
+        // in the same pixel coordinates as a click on the untransformed overlay.
+        function snapshot(requestWidth = SNAPSHOT_WIDTH, includeColor = false) {
+            if (video.readyState < 2 || !video.videoWidth || !video.videoHeight) {
+                throw new Error("Start the camera and wait for a live image.");
+            }
+            const info = transformSignature();
+            const width = requestWidth;
+            const height = Math.round(width * info.height / info.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d", {willReadFrequently: true});
+            const z = info.zoom;
+            const x = (1 - z) * info.originX * width;
+            const y = (1 - z) * info.originY * height;
+            ctx.fillStyle = "#000";
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(video, x, y, width * z, height * z);
+            const rgba = ctx.getImageData(0, 0, width, height).data;
+            const gray = new Uint8Array(width * height);
+            const silver = includeColor ? new Float32Array(width * height) : null;
+            for (let i = 0; i < gray.length; i++) {
+                const j = i * 4;
+                gray[i] = Math.round(0.299 * rgba[j] + 0.587 * rgba[j+1] + 0.114 * rgba[j+2]);
+                if (silver) {
+                    // Silver has nearly equal R/G/B; green PCB has much lower red than green.
+                    const neutral = (rgba[j] - rgba[j+1] + 50) / 44;
+                    silver[i] = Math.max(0, Math.min(1, neutral));
+                }
+            }
+            return { width, height, gray, silver, signature: info };
+        }
+
+        function templateOffsets() {
+            const out = [];
+            for (let dy = -TEMPLATE_RADIUS; dy <= TEMPLATE_RADIUS; dy += TEMPLATE_STEP) {
+                for (let dx = -TEMPLATE_RADIUS; dx <= TEMPLATE_RADIUS; dx += TEMPLATE_STEP) {
+                    out.push([dx, dy]);
+                }
+            }
+            return out;
+        }
+        const offsets = templateOffsets();
+
+        function extractTemplate(frame, fullPoint) {
+            const x = Math.round(fullPoint.x * frame.width / frame.signature.width);
+            const y = Math.round(fullPoint.y * frame.height / frame.signature.height);
+            if (x < TEMPLATE_RADIUS + SEARCH_RADIUS ||
+                x >= frame.width - TEMPLATE_RADIUS - SEARCH_RADIUS ||
+                y < TEMPLATE_RADIUS + SEARCH_RADIUS ||
+                y >= frame.height - TEMPLATE_RADIUS - SEARCH_RADIUS) {
+                throw new Error("Reservoir landmark is too close to the image edge for auto alignment.");
+            }
+            const pixels = offsets.map(([dx,dy]) => frame.gray[(y+dy)*frame.width + x+dx]);
+            const mean = pixels.reduce((sum,v) => sum+v, 0) / pixels.length;
+            const variance = pixels.reduce((sum,v) => sum+(v-mean)**2, 0);
+            if (Math.sqrt(variance / pixels.length) < 9) {
+                throw new Error("A landmark lacks contrast. Choose a reservoir edge or adjust lighting, then calibrate again.");
+            }
+            return {x, y, pixels, mean, variance};
+        }
+
+        function matchTemplate(frame, template) {
+            let best = {score: -Infinity, x: 0, y: 0};
+            const n = offsets.length;
+            for (let dy = -SEARCH_RADIUS; dy <= SEARCH_RADIUS; dy++) {
+                for (let dx = -SEARCH_RADIUS; dx <= SEARCH_RADIUS; dx++) {
+                    const x = template.x + dx, y = template.y + dy;
+                    if (x < TEMPLATE_RADIUS || x >= frame.width - TEMPLATE_RADIUS ||
+                        y < TEMPLATE_RADIUS || y >= frame.height - TEMPLATE_RADIUS) continue;
+                    let sum=0, sumSq=0, sumCross=0;
+                    for (let k = 0; k < n; k++) {
+                        const [px, py] = offsets[k];
+                        const v = frame.gray[(y+py)*frame.width + (x+px)];
+                        sum += v;
+                        sumSq += v*v;
+                        sumCross += v*(template.pixels[k]-template.mean);
+                    }
+                    const variance = sumSq - sum*sum/n;
+                    const score = variance > 1000 ?
+                        sumCross / Math.sqrt(variance * template.variance) : -1;
+                    if (score > best.score) best = {score, x, y};
+                }
+            }
+            return best;
+        }
+
+        function validateGeometry(before, after) {
+            const changes = [];
+            for (let i = 0; i < before.length; i++) {
+                for (let j = i+1; j < before.length; j++) {
+                    const oldDist = distance(before[i], before[j]);
+                    const newDist = distance(after[i], after[j]);
+                    if (oldDist < 5 || Math.abs(newDist/oldDist - 1) > 0.12) return false;
+                    changes.push(Math.abs(newDist/oldDist - 1));
+                }
+            }
+            // Rigid camera + planar fixed-height chip: little relative stretching.
+            return changes.length === 6;
+        }
+
+        // Align four matched reservoir patches using a rigid 2D transformation.
+        // Unlike a fresh 8-DOF homography, this cannot arbitrarily stretch,
+        // skew, or warp small electrodes when one template jitters.
+        function fitRigid(before, after) {
+            const n = before.length;
+            if (n !== 4 || after.length !== n) return null;
+            const mean = points => ({
+                x: points.reduce((s,p) => s+p.x, 0)/n,
+                y: points.reduce((s,p) => s+p.y, 0)/n
+            });
+            const a = mean(before), b = mean(after);
+            let dot = 0, cross = 0;
+            for (let i=0; i<n; i++) {
+                const px=before[i].x-a.x, py=before[i].y-a.y;
+                const qx=after[i].x-b.x, qy=after[i].y-b.y;
+                dot += px*qx + py*qy;
+                cross += px*qy - py*qx;
+            }
+            const angle = Math.atan2(cross,dot);
+            if (!Number.isFinite(angle) || Math.abs(angle)>Math.PI/12) return null;
+            const c=Math.cos(angle), sin=Math.sin(angle);
+            const tx=b.x-c*a.x+sin*a.y;
+            const ty=b.y-sin*a.x-c*a.y;
+            const transform=p=>({x:c*p.x-sin*p.y+tx, y:sin*p.x+c*p.y+ty});
+            const residuals=before.map((p,i)=>distance(transform(p),after[i]));
+            const rms=Math.sqrt(residuals.reduce((v,e)=>v+e*e,0)/n);
+            const maxResidual=Math.max(...residuals);
+            return {c,sin,tx,ty,transform,rms,maxResidual,angle};
+        }
+
+        function applyRigidToReference(rigid, frame) {
+            // Start from original manually verified geometry, not the result
+            // of a previous Auto Calibrate. Avoid accumulating drift.
+            const manualH = solveHomography(lastSvgPoints, reference.cameraPoints);
+            if (!manualH) return null;
+            const sx = frame.signature.width/frame.width;
+            const sy = frame.signature.height/frame.height;
+            // A = S * R * S^-1, where S converts snapshot -> full-frame px.
+            const T=[
+                [rigid.c, -rigid.sin*sx/sy, rigid.tx*sx],
+                [rigid.sin*sy/sx, rigid.c, rigid.ty*sy],
+                [0, 0, 1]
+            ];
+            const product=T.map(row=>[0,1,2].map(j=>row.reduce((sum,k,i)=>sum+k*manualH[i][j],0)));
+            const denom=product[2][2];
+            if (!Number.isFinite(denom) || Math.abs(denom)<1e-9) return null;
+            return product.map(row=>row.map(v=>v/denom));
+        }
+
+        // ===== EDGE-BASED PRECISION REGISTRATION (software only) =====
+        // Unlike landmark image correlation, this objective samples the actual
+        // electrode/green-PCB transition along *all* available electrode edges.
+        // It does NOT deform individual electrodes to make a visually pleasing fit.
+        function buildContourSamples(H0, frame) {
+            const paths = window.ewodElectrodePaths;
+            if (!(paths instanceof Map) || paths.size < 4) throw new Error("SVG electrode paths not loaded.");
+            const sx = frame.width / frame.signature.width;
+            const sy = frame.height / frame.signature.height;
+            const samples=[];
+            for (const path of paths.values()) {
+                if (typeof path.getTotalLength !== "function") continue;
+                const bbox=path.getBBox();
+                // The broad upper silver area has a known shape discrepancy; it
+                // is excluded from edge optimization, but still drawn for inspection.
+                if (bbox.width > 75 || bbox.height > 23) continue;
+                const length=path.getTotalLength();
+                if (!Number.isFinite(length) || length < 0.1) continue;
+                const count=Math.max(20, Math.min(100, Math.ceil(length * 1.2)));
+                const contour=[];
+                for (let j=0;j<count;j++) {
+                    const p=path.getPointAtLength(length*j/count);
+                    const q=project(H0,p.x,p.y);
+                    if (!q) continue;
+                    contour.push({x:q.x*sx,y:q.y*sy});
+                }
+                if (contour.length < 12) continue;
+                let area=0;
+                for (let j=0;j<contour.length;j++) {
+                    const a=contour[j], b=contour[(j+1)%contour.length];
+                    area += a.x*b.y - b.x*a.y;
+                }
+                if (Math.abs(area) < 4) continue;
+                const orientation=Math.sign(area);
+                for (let j=0;j<contour.length;j++) {
+                    const a=contour[j], b=contour[(j+1)%contour.length];
+                    const tx=b.x-a.x,ty=b.y-a.y;
+                    const len=Math.hypot(tx,ty);
+                    if (len < 1.4) continue;
+                    const mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+                    if (mid.x<15 || mid.x>frame.width-15 || mid.y<15 || mid.y>frame.height-15)continue;
+                    samples.push({x:mid.x,y:mid.y,nx:orientation*(-ty/len),ny:orientation*(tx/len)});
+                }
+            }
+            if (samples.length<70) throw new Error(`Not enough projected electrode boundaries (${samples.length}).`);
+            return samples;
+        }
+
+        function chroma(frame,x,y) {
+            if(x<1 || y<1 || x>=frame.width-1 || y>=frame.height-1) return null;
+            const x0=Math.floor(x), y0=Math.floor(y), ax=x-x0,ay=y-y0;
+            const idx=y0*frame.width+x0;
+            const a=frame.silver;
+            return (1-ay)*((1-ax)*a[idx]+ax*a[idx+1]) +
+                ay*((1-ax)*a[idx+frame.width]+ax*a[idx+frame.width+1]);
+        }
+
+        function edgeResponse(frame,s,tx,ty,angle) {
+            const c=Math.cos(angle),sn=Math.sin(angle);
+            const cx=frame.width/2,cy=frame.height/2;
+            const x=c*(s.x-cx)-sn*(s.y-cy)+cx+tx;
+            const y=sn*(s.x-cx)+c*(s.y-cy)+cy+ty;
+            const nx=c*s.nx-sn*s.ny, ny=sn*s.nx+c*s.ny;
+            const inside=chroma(frame,x+nx*2.4,y+ny*2.4);
+            const outside=chroma(frame,x-nx*2.4,y-ny*2.4);
+            return inside===null || outside===null ? null : inside-outside;
+        }
+
+        function edgeScore(frame,samples,tx,ty,angle) {
+            let total=0,n=0;
+            for (const s of samples) {
+                const v=edgeResponse(frame,s,tx,ty,angle);
+                if (v===null)continue;
+                // Limit bright artifacts dominating the objective.
+                total += Math.max(-0.8,Math.min(0.8,v));n++;
+            }
+            return n ? total/n : -1;
+        }
+
+        function edgeMetrics(frame,samples,tx,ty,angle) {
+            let errors=[],strong=0;
+            const c=Math.cos(angle),sn=Math.sin(angle);
+            const cx=frame.width/2,cy=frame.height/2;
+            for (const s of samples) {
+                const x=c*(s.x-cx)-sn*(s.y-cy)+cx+tx;
+                const y=sn*(s.x-cx)+c*(s.y-cy)+cy+ty;
+                const nx=c*s.nx-sn*s.ny,ny=sn*s.nx+c*s.ny;
+                let best=-1, offset=0;
+                for(let d=-7;d<=7;d+=1) {
+                    const ins=chroma(frame,x+nx*(d+1.8),y+ny*(d+1.8));
+                    const out=chroma(frame,x+nx*(d-1.8),y+ny*(d-1.8));
+                    if(ins===null || out===null)continue;
+                    const score=ins-out;
+                    if(score>best){best=score;offset=d;}
+                }
+                if (best>=0.32) {strong++;errors.push(Math.abs(offset));}
+            }
+            errors.sort((a,b)=>a-b);
+            const nth=q=>errors.length ? errors[Math.min(errors.length-1,Math.floor(q*(errors.length-1)))] : Infinity;
+            return {count:errors.length,total:samples.length,coverage:strong/samples.length,
+                median:nth(0.5),p90:nth(0.9)};
+        }
+
+        function rigidPixelMatrix(frame,tx,ty,angle) {
+            const c=Math.cos(angle),sn=Math.sin(angle);
+            const cx=frame.signature.width/2,cy=frame.signature.height/2;
+            const fx=frame.signature.width/frame.width,fy=frame.signature.height/frame.height;
+            const dx=(cx-c*cx+sn*cy)+tx*fx;
+            const dy=(cy-sn*cx-c*cy)+ty*fy;
+            return [[c,-sn*fx/fy,dx],[sn*fy/fx,c,dy],[0,0,1]];
+        }
+
+        function multiply3(A,B) {
+            return A.map(row=>[0,1,2].map(j=>row.reduce((acc,v,k)=>acc+v*B[k][j],0)));
+        }
+
+        // First recover the chip's current location with the four saved
+        // landmarks. Then inspect all electrode boundaries at higher detail.
+        // This makes Precision Align a single click even after modest PCB motion.
+        function coarseForPrecision() {
+            if(!reference || !lastSvgPoints)throw new Error("Save an empty-chip reference first.");
+            const frame=snapshot();
+            if(!sameView(reference.signature,frame.signature))
+                throw new Error("Camera, resolution, zoom or pan changed.");
+            const matches=reference.templates.map(t=>matchTemplate(frame,t));
+            const scores=matches.map(m=>m.score);
+            if(scores.some(v=>!Number.isFinite(v)||v<0.76))
+                throw new Error("Reference reservoir matching uncertain; run manual four-point calibration.");
+            const initial=reference.templates.map(t=>({x:t.x,y:t.y}));
+            const current=matches.map(t=>({x:t.x,y:t.y}));
+            if(!validateGeometry(initial,current))throw new Error("Reservoir geometry inconsistent.");
+            const rigid=fitRigid(initial,current);
+            if(!rigid||rigid.rms>4||rigid.maxResidual>7)
+                throw new Error("Reservoir positions disagree; use manual calibration.");
+            const base=applyRigidToReference(rigid,frame);
+            if(!base)throw new Error("Cannot recover rigid camera transform.");
+            const newPoints=lastSvgPoints.map(p=>project(base,p.x,p.y));
+            if(newPoints.some(p=>!p))throw new Error("Invalid mapped electrode geometry.");
+            // Use the reference as the starting point each time. Never
+            // refine an already refined transform: that would accumulate drift.
+            displayProjection(base,newPoints,lastSvgPoints);
+            return scores;
+        }
+
+        function precisionRegistration() {
+            if(!H)throw new Error("Restore your saved reference or run Auto Calibrate first.");
+            if(!reference || !sameView(reference.signature,transformSignature()))
+                throw new Error("Saved camera, zoom or pan no longer matches.");
+            const frame=snapshot(PRECISION_WIDTH,true);
+            const samples=buildContourSamples(H,frame);
+            const baseline=edgeScore(frame,samples,0,0,0);
+            let best={tx:0,ty:0,angle:0,score:baseline};
+            // Coarse-to-fine, constrained *rigid* search. No stretching of electrodes.
+            for (const size of [5,2,1,0.5]) {
+                const candidates=[];
+                for(const dx of [-size,0,size])for(const dy of [-size,0,size])
+                    for(const da of [-size/600,0,size/600])
+                        candidates.push({tx:best.tx+dx,ty:best.ty+dy,angle:best.angle+da});
+                const selected=candidates.reduce((win,p)=>{
+                    if(Math.hypot(p.tx,p.ty)>15 || Math.abs(p.angle)>0.03)return win;
+                    const score=edgeScore(frame,samples,p.tx,p.ty,p.angle);
+                    return score>win.score ? {...p,score} : win;
+                },best);
+                best=selected;
+            }
+            if(!Number.isFinite(best.score) || best.score<0.055) {
+                throw new Error(`Electrode edges are not distinguishable (edge score ${best.score.toFixed(2)}). Improve focus/lighting or use manual calibration.`);
+            }
+            const improved=best.score-baseline;
+            const shift=Math.hypot(best.tx,best.ty);
+            const doApply=improved>0.015 && (shift>0.6 || Math.abs(best.angle)>0.001);
+            const metrics=edgeMetrics(frame,samples,doApply?best.tx:0,doApply?best.ty:0,doApply?best.angle:0);
+            // Conservative acceptance: check a majority of physical electrode edges.
+            const pass=metrics.coverage>=0.45 && metrics.median<=2 && metrics.p90<=5;
+            let newH=H;
+            if (doApply) {
+                newH=multiply3(rigidPixelMatrix(frame,best.tx,best.ty,best.angle),H);
+                const newCameraPoints=lastSvgPoints.map(p=>project(newH,p.x,p.y));
+                if(newCameraPoints.some(p=>!p)) throw new Error("Precision update produced invalid projection.");
+                displayProjection(newH,newCameraPoints,lastSvgPoints);
+                saveState();
+            } else {
+                // Keep the updated coarse alignment across a refresh, too.
+                saveState();
+            }
+            const state={passed:pass,medianPx960:metrics.median,p90Px960:metrics.p90,
+                coverage:metrics.coverage,edgeScore:best.score,applied:doApply,
+                rawWidth:frame.signature.width,at:new Date().toISOString()};
+            window.ewodAlignmentQuality=state;
+            window.ewodCalibrationReady=pass;
+            const text=`${pass?"EDGE CHECK PASS":"EDGE CHECK NEEDS REVIEW"}: median ${metrics.median.toFixed(1)} px, p90 ${metrics.p90.toFixed(1)} px at ${PRECISION_WIDTH}px; ${Math.round(metrics.coverage*100)}% edges detected; ${doApply?"refined":"no correction needed"}.`;
+            report(text,pass?"good":"warning");
+            return state;
+        }
+
+        // Detect subsequent SVG edits; older saved references remain readable.
+        function electrodeGeometryFingerprint() {
+            const paths=window.ewodElectrodePaths;
+            if(!(paths instanceof Map))return null;
+            let hash=2166136261;
+            const keys=Array.from(paths.keys()).sort();
+            for(const key of keys){
+                const path=paths.get(key);
+                const text=`${key}:${path.getAttribute("d")}:${path.getAttribute("data-channels")};`;
+                for(let i=0;i<text.length;i++){
+                    hash^=text.charCodeAt(i);
+                    hash=Math.imul(hash,16777619);
+                }
+            }
+            return `${keys.length}:${(hash>>>0).toString(16)}`;
+        }
+
+        function saveState() {
+            const item = {version:1, H, reference,
+                cameraPoints:lastCameraPoints, svgPoints:lastSvgPoints};
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(item));
+        }
+
+        // Both Save Reference and manual Save Alignment capture the four
+        // landmark templates at the FINAL projected camera positions. This
+        // prevents the next Auto Calibrate from undoing a manual correction.
+        function captureSavedReference() {
+            if (!H || lastCameraPoints?.length !== 4 || lastSvgPoints?.length !== 4)
+                throw new Error("Complete four-point calibration first.");
+            const frame = snapshot();
+            const templates = lastCameraPoints.map(p => extractTemplate(frame, p));
+            reference = {signature:frame.signature, templates,
+                geometryFingerprint:electrodeGeometryFingerprint(),
+                cameraPoints:lastCameraPoints.map(p=>({...p}))};
+            saveState();
+            autoButton.disabled = false;
+            precisionButton.disabled = false;
+        }
+
+        function refreshAdjustButtons() {
+            const editing = !!adjustSession;
+            adjustButton.disabled = editing || !H || !window.ewodProject;
+            for (const button of [scaleDownButton,scaleUpButton,
+                                  nudgeUpButton,nudgeDownButton,
+                                  heightDownButton,heightUpButton,widthDownButton,widthUpButton,
+                                  rotateLeftButton,rotateRightButton,saveAdjustButton,cancelAdjustButton])
+                button.disabled = !editing;
+            adjustHint.style.display = editing ? "block" : "none";
+            // Don't let reference/auto actions overwrite an unsaved edit.
+            saveButton.disabled = editing;
+            restoreButton.disabled = editing;
+            autoButton.disabled = editing || !reference;
+            precisionButton.disabled = editing || !reference;
+            resetButton.disabled = editing;
+        }
+
+        function cloneMatrix(matrix) { return matrix.map(row=>row.slice()); }
+        function copyPoints(points) { return points.map(p=>({x:p.x,y:p.y})); }
+
+        function drawAdjustHandles(ctx, canvas) {
+            if (!adjustSession || lastCameraPoints?.length !== 4) return;
+            const cssToCanvas = canvas.width / Math.max(1,canvas.getBoundingClientRect().width);
+            const radius = 7 * cssToCanvas;
+            ctx.save();
+            for (let i=0;i<lastCameraPoints.length;i++) {
+                const p=lastCameraPoints[i];
+                ctx.beginPath();ctx.arc(p.x,p.y,radius,0,Math.PI*2);
+                ctx.fillStyle="#00e5ff";ctx.fill();
+                ctx.lineWidth=2*cssToCanvas;ctx.strokeStyle="#00343a";ctx.stroke();
+                ctx.font=`bold ${12*cssToCanvas}px sans-serif`;
+                ctx.fillStyle="#001b1f";ctx.textAlign="center";
+                ctx.textBaseline="middle";ctx.fillText(String(i+1),p.x,p.y);
+            }
+            ctx.restore();
+        }
+
+        function screenToOverlay(event, canvas) {
+            const r=canvas.getBoundingClientRect();
+            return {x:(event.clientX-r.left)*canvas.width/r.width,
+                    y:(event.clientY-r.top)*canvas.height/r.height};
+        }
+
+        // Keep the reference-point quadrilateral convex and consistently
+        // ordered. Do not accept crossed points or a flipped homography.
+        function validAnchors(points) {
+            if (points.length !== 4 || points.some(p=>![p.x,p.y].every(Number.isFinite)))
+                return false;
+            const turns=[];
+            for(let i=0;i<4;i++) {
+                const a=points[i],b=points[(i+1)%4],c=points[(i+2)%4];
+                turns.push((b.x-a.x)*(c.y-b.y)-(b.y-a.y)*(c.x-b.x));
+                if(distance(a,b)<12) return false;
+            }
+            return turns.every(t=>t>25) || turns.every(t=>t< -25);
+        }
+
+        function applyAdjustedMatrix(nextH) {
+            if (!adjustSession || !nextH) return false;
+            const svgPoints=lastSvgPoints;
+            const points=svgPoints.map(p=>project(nextH,p.x,p.y));
+            if (points.some(p=>!p) || !validAnchors(points)) return false;
+            const width=video.videoWidth,height=video.videoHeight;
+            if(points.some(p=>p.x < -width*0.1 || p.x > width*1.1 ||
+                              p.y < -height*0.1 || p.y > height*1.1)) return false;
+            displayProjection(nextH,points,svgPoints);
+            return true;
+        }
+
+        // All transforms act in CAMERA pixel coordinates and update H itself.
+        // Horizontal and vertical scaling are independently anchored to the
+        // center of the four working-reservoir landmarks, not the image origin.
+        // This preserves a single projective mapping for every electrode.
+        function transformOverlay({scaleX=1,scaleY=1,degrees=0,dx=0,dy=0}={}) {
+            if (!adjustSession) return;
+            const points=lastCameraPoints;
+            const cx=points.reduce((sum,p)=>sum+p.x,0)/4;
+            const cy=points.reduce((sum,p)=>sum+p.y,0)/4;
+            const a=degrees*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+            const xx=c*scaleX, xy=-s*scaleY;
+            const yx=s*scaleX, yy=c*scaleY;
+            const transform=[[xx,xy,cx+dx-xx*cx-xy*cy],
+                             [yx,yy,cy+dy-yx*cx-yy*cy],[0,0,1]];
+            if (!applyAdjustedMatrix(multiply3(transform,H)))
+                report("Adjustment would invalidate the electrode mapping.","warning");
+        }
+
+        function endManualAdjust(restoreOriginal) {
+            const previous=adjustSession;
+            if (!previous) return;
+            adjustSession=null;
+            if (restoreOriginal) {
+                displayProjection(previous.startH,previous.startCameraPoints,
+                                  previous.startSvgPoints);
+                window.ewodAlignmentQuality=previous.startQuality;
+                window.ewodCalibrationReady=previous.startReady;
+            } else {
+                // Repaint without editable handles; verification remains required.
+                displayProjection(H,lastCameraPoints,lastSvgPoints);
+            }
+            refreshAdjustButtons();
+        }
+
+        function installAdjustCanvasEvents(canvas) {
+            if (canvas.dataset.ewodAdjustEvents === "installed") return;
+            canvas.dataset.ewodAdjustEvents = "installed";
+            canvas.addEventListener("pointerdown", event => {
+                if(!adjustSession || event.button !== 0) return;
+                if(!sameView(adjustSession.signature,transformSignature())) {
+                    report("View changed: cancel alignment and recalibrate.","warning"); return;
+                }
+                event.preventDefault();event.stopPropagation();
+                const pos=screenToOverlay(event,canvas);
+                const range=18*canvas.width/Math.max(1,canvas.getBoundingClientRect().width);
+                const anchors=copyPoints(lastCameraPoints);
+                const idx=anchors.findIndex(p=>distance(p,pos)<=range);
+                adjustSession.drag={pointerId:event.pointerId,
+                    kind:idx>=0 ? "anchor" : "move",index:idx,
+                    origin:pos,startH:cloneMatrix(H),startAnchors:anchors};
+                canvas.setPointerCapture(event.pointerId);
+                canvas.style.cursor=idx>=0?"crosshair":"grabbing";
+            });
+            canvas.addEventListener("pointermove", event => {
+                if(!adjustSession) return;
+                const pos=screenToOverlay(event,canvas);
+                const drag=adjustSession.drag;
+                if(!drag || drag.pointerId !== event.pointerId) {
+                    const range=18*canvas.width/Math.max(1,canvas.getBoundingClientRect().width);
+                    canvas.style.cursor=lastCameraPoints?.some(p=>distance(p,pos)<=range)?"crosshair":"grab";
+                    return;
+                }
+                event.preventDefault();event.stopPropagation();
+                const dx=pos.x-drag.origin.x,dy=pos.y-drag.origin.y;
+                let nextH;
+                if(drag.kind==="move") {
+                    nextH=multiply3([[1,0,dx],[0,1,dy],[0,0,1]],drag.startH);
+                } else {
+                    const anchors=copyPoints(drag.startAnchors);
+                    anchors[drag.index].x+=dx;
+                    anchors[drag.index].y+=dy;
+                    if(!validAnchors(anchors)) return;
+                    nextH=solveHomography(lastSvgPoints,anchors);
+                }
+                applyAdjustedMatrix(nextH);
+            });
+            const finishDrag=event=>{
+                if(!adjustSession?.drag || adjustSession.drag.pointerId!==event.pointerId) return;
+                event.preventDefault();event.stopPropagation();
+                adjustSession.drag=null;
+                if(canvas.hasPointerCapture(event.pointerId))
+                    canvas.releasePointerCapture(event.pointerId);
+                canvas.style.cursor="grab";
+            };
+            canvas.addEventListener("pointerup",finishDrag);
+            canvas.addEventListener("pointercancel",finishDrag);
+            canvas.addEventListener("click",event=>{
+                if(adjustSession){event.preventDefault();event.stopPropagation();}
+            });
+        }
+
+        adjustButton.addEventListener("click",()=>{
+            if(!H || lastSvgPoints?.length!==4 || !window.ewodProject) {
+                report("First complete or restore four-point calibration.","warning");return;
+            }
+            if(reference && !sameView(reference.signature,transformSignature())) {
+                report("Current camera view differs from saved reference. Recalibrate first.","warning");return;
+            }
+            if(window.ewodCalibrationMode) {
+                report("Finish the four-point click sequence first.","warning");return;
+            }
+            adjustSession={startH:cloneMatrix(H),
+                startCameraPoints:copyPoints(lastCameraPoints),
+                startSvgPoints:copyPoints(lastSvgPoints),
+                startQuality:window.ewodAlignmentQuality,
+                startReady:window.ewodCalibrationReady,
+                signature:transformSignature(),drag:null};
+            displayProjection(H,lastCameraPoints,lastSvgPoints);
+            refreshAdjustButtons();
+            report("Adjust mode: drag to move, Move ↑/↓ to nudge, Taller/Shorter for height, Narrower/Wider for width, or drag cyan 1–4 handles. Save on an EMPTY chip.");
+        });
+        scaleDownButton.addEventListener("click",()=>transformOverlay({scaleX:0.99,scaleY:0.99}));
+        scaleUpButton.addEventListener("click",()=>transformOverlay({scaleX:1.01,scaleY:1.01}));
+        nudgeUpButton.addEventListener("click",()=>transformOverlay({dy:-4}));
+        nudgeDownButton.addEventListener("click",()=>transformOverlay({dy:4}));
+        heightDownButton.addEventListener("click",()=>transformOverlay({scaleY:0.99}));
+        heightUpButton.addEventListener("click",()=>transformOverlay({scaleY:1.01}));
+        widthDownButton.addEventListener("click",()=>transformOverlay({scaleX:0.99}));
+        widthUpButton.addEventListener("click",()=>transformOverlay({scaleX:1.01}));
+        rotateLeftButton.addEventListener("click",()=>transformOverlay({degrees:-0.25}));
+        rotateRightButton.addEventListener("click",()=>transformOverlay({degrees:0.25}));
+        cancelAdjustButton.addEventListener("click",()=>{
+            endManualAdjust(true);
+            report("Manual changes discarded. Previous mapping restored.");
+        });
+        saveAdjustButton.addEventListener("click",()=>{
+            if(!adjustSession) return;
+            if(!sameView(adjustSession.signature,transformSignature())) {
+                report("Camera view changed; do not save. Cancel and recalibrate.","warning");return;
+            }
+            try {
+                // This creates the SAME persistent reference as Save Reference,
+                // with the corrected camera points. Only do it on an EMPTY chip.
+                captureSavedReference();
+                endManualAdjust(false);
+                report("Manual alignment saved as new empty-chip reference. Run Precision Align + Check to verify.","good");
+            } catch(error) {report(`Save Alignment failed: ${error.message}`,"warning");}
+        });
+
+        function displayProjection(newH, camPoints, svgPoints) {
+            H = newH;
+            window.ewodCalibrationReady = false;
+            window.ewodAlignmentQuality = {passed:false,reason:"Geometry updated: precision verification needed"};
+            lastCameraPoints = camPoints;
+            lastSvgPoints = svgPoints;
+            window.ewodHomography = H;
+            window.ewodCameraCalibrationPoints = camPoints;
+            window.ewodSvgCalibrationPoints = svgPoints;
+            window.ewodProject = (x,y) => project(H,x,y);
+            window.ewodCalibrationViewSignature = transformSignature();
+            precisionButton.disabled = !reference;
+
+            // Old preview produced from the browser Console should not remain.
+            document.getElementById("calibration-preview")?.remove();
+            document.getElementById("ewod-calibration-preview")?.remove();
+            let canvas = document.getElementById("ewod-auto-calibration-preview");
+            if (!canvas) {
+                canvas = document.createElement("canvas");
+                canvas.id = "ewod-auto-calibration-preview";
+                canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:8;";
+                overlay.parentElement.appendChild(canvas);
+            }
+            installAdjustCanvasEvents(canvas);
+            canvas.style.pointerEvents = adjustSession ? "auto" : "none";
+            canvas.style.touchAction = adjustSession ? "none" : "auto";
+            canvas.style.cursor = adjustSession ? "grab" : "default";
+            canvas.width = overlay.width || video.videoWidth;
+            canvas.height = overlay.height || video.videoHeight;
+            const ctx = canvas.getContext("2d");
+            ctx.strokeStyle = "#ff00ff";
+            ctx.lineWidth = 3;
+            const paths = window.ewodElectrodePaths;
+            let drawn = 0;
+            if (paths instanceof Map) {
+                for (const path of paths.values()) {
+                    if (typeof path.getTotalLength !== "function") continue;
+                    const length = path.getTotalLength();
+                    if (!(length > 0)) continue;
+                    const samples = Math.max(30, Math.min(500, Math.ceil(length*2)));
+                    ctx.beginPath();
+                    let started = false;
+                    for (let i = 0; i <= samples; i++) {
+                        const p = path.getPointAtLength(length*i/samples);
+                        const q = project(H, p.x, p.y);
+                        if (!q) continue;
+                        if (!started) {ctx.moveTo(q.x,q.y);started=true;}
+                        else ctx.lineTo(q.x,q.y);
+                    }
+                    if (started) {ctx.closePath();ctx.stroke(); drawn++;}
+                }
+            }
+            drawAdjustHandles(ctx,canvas);
+            refreshAdjustButtons();
+            // Debug logging on every mousemove overwhelms the Console.
+            if (!adjustSession) console.log(`Calibration preview: ${drawn} SVG electrodes drawn.`);
+        }
+
+        // After browser refresh, the older camera controls default to 1.0x,
+        // 50%/50% pan. Recover the saved camera VIEW via those actual controls
+        // before validating the saved reference. Do not fake the signature.
+        // This runs only during initialization of a newly started camera.
+        function restoreSavedCameraView(signature) {
+            if (!signature || !video.videoWidth ||
+                video.videoWidth !== signature.width ||
+                video.videoHeight !== signature.height ||
+                videoIdentity() !== signature.camera) return false;
+
+            const zoomInput = document.getElementById("camera-zoom");
+            if (!zoomInput) return false;
+            if (Math.abs(Number(zoomInput.value) - signature.zoom) > 0.005) {
+                zoomInput.value = String(signature.zoom);
+                zoomInput.dispatchEvent(new Event("input", {bubbles:true}));
+            }
+
+            // Click the existing UI arrows so their internal pan state
+            // remains synchronized. Each click changes the origin by 3%.
+            const targetX = Math.round(signature.originX * 100);
+            const targetY = Math.round(signature.originY * 100);
+            const current = transformSignature();
+            const currentX = Math.round(current.originX * 100);
+            const currentY = Math.round(current.originY * 100);
+            const dx = targetX - currentX;
+            const dy = targetY - currentY;
+            if (Math.abs(dx % 3) > 0 || Math.abs(dy % 3) > 0) return false;
+            const findPan = direction => Array.from(
+                document.querySelectorAll(".camera-pan-controls button")
+            ).find(b => b.title === `Pan camera view ${direction}`);
+            const xButton = findPan(dx >= 0 ? "right" : "left");
+            const yButton = findPan(dy >= 0 ? "down" : "up");
+            if ((dx && !xButton) || (dy && !yButton)) return false;
+            for (let i = 0; i < Math.abs(dx) / 3; i++) xButton.click();
+            for (let i = 0; i < Math.abs(dy) / 3; i++) yButton.click();
+            return sameView(signature, transformSignature());
+        }
+
+        function restore() {
+            try {
+                const item = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+                if (!item || item.version !== 1 || !item.H || !item.reference) return;
+                if (item.reference.geometryFingerprint &&
+                    electrodeGeometryFingerprint() !== item.reference.geometryFingerprint) {
+                    report("The SVG electrode geometry changed. Perform a new four-point calibration and Save Reference.", "warning");
+                    return;
+                }
+                if (!sameView(item.reference.signature, transformSignature())) {
+                    if (!restoreSavedCameraView(item.reference.signature)) {
+                        report("Saved calibration available, but camera or view differs. Use the original Logitech camera/resolution or calibrate manually.", "warning");
+                        return;
+                    }
+                }
+                reference = item.reference;
+                displayProjection(item.H, item.cameraPoints, item.svgPoints);
+                autoButton.disabled = false;
+                precisionButton.disabled = false;
+                report("Saved calibration loaded. Inspect magenta alignment before detection.", "good");
+            } catch (error) {report(`Could not load calibration: ${error.message}`, "warning");}
+        }
+
+        // chip.js emits this event after the fourth *matching* SVG click.
+        window.addEventListener("ewod:svg-calibration-complete", () => {
+            const cam = window.ewodCameraCalibrationPoints;
+            const svg = window.ewodSvgCalibrationPoints;
+            if (cam?.length !== 4 || svg?.length !== 4) {
+                report("Four matching camera/SVG points are required.", "warning");
+                return;
+            }
+            const matrix = solveHomography(svg, cam);
+            if (!matrix) {report("Calibration failed: landmarks are degenerate.", "warning");return;}
+            // Sanity check: don't trust mappings that are nonfinite or off-frame.
+            if (svg.some(p => !project(matrix,p.x,p.y))) {
+                report("Calibration failed: invalid projection.", "warning"); return;
+            }
+            displayProjection(matrix, cam.map(p=>({...p})), svg.map(p=>({...p})));
+            report("Four-point mapping complete. Check magenta outlines, then click Save Reference on an EMPTY chip.", "good");
+        });
+
+        saveButton.addEventListener("click", () => {
+            try {
+                captureSavedReference();
+                report("Empty-chip reference saved locally. Move chip only with DropBot power OFF; then click Auto Calibrate.", "good");
+            } catch (error) {report(`Save failed: ${error.message}`, "warning");}
+        });
+
+        restoreButton.addEventListener("click", () => {
+            if (!reference || !lastSvgPoints || !sameView(reference.signature,transformSignature())) {
+                report("Saved reference not available for this camera view.","warning");
+                return;
+            }
+            const original=solveHomography(lastSvgPoints,reference.cameraPoints);
+            if (!original) {
+                report("Could not restore original four-point calibration.","warning");
+                return;
+            }
+            displayProjection(original,reference.cameraPoints.map(p=>({...p})),lastSvgPoints);
+            saveState();
+            report("Original reference alignment restored. Valid only if chip is back at its saved physical position.","good");
+        });
+
+        autoButton.addEventListener("click", () => {
+            autoButton.disabled = true;
+            report("Searching for the four reservoir landmarks…");
+            // Yield a frame so the status updates before CPU-intensive matching.
+            requestAnimationFrame(() => setTimeout(() => {
+                try {
+                    if (!reference || !lastSvgPoints) throw new Error("Save an empty-chip reference first.");
+                    const frame = snapshot();
+                    window.ewodCalibrationReady = false;
+                    if (!sameView(reference.signature, frame.signature)) {
+                        throw new Error("Camera, resolution, zoom or pan changed. Restore the reference view or recalibrate manually.");
+                    }
+                    const matches = reference.templates.map(t => matchTemplate(frame,t));
+                    const scores = matches.map(m => m.score);
+                    if (scores.some(score => !Number.isFinite(score) || score < 0.76)) {
+                        throw new Error(`Image match uncertain (scores ${scores.map(s=>s.toFixed(2)).join(", ")}). Use manual 4-point calibration.`);
+                    }
+                    const initial = reference.templates.map(t => ({x:t.x,y:t.y}));
+                    const current = matches.map(m => ({x:m.x,y:m.y}));
+                    if (!validateGeometry(initial,current)) {
+                        throw new Error("Matched landmarks have inconsistent geometry. Try manual 4-point calibration.");
+                    }
+                    const rigid = fitRigid(initial, current);
+                    if (!rigid || rigid.rms > 4 || rigid.maxResidual > 7) {
+                        throw new Error("Reservoir matches disagree on a rigid shift/rotation. Check lighting or use manual calibration.");
+                    }
+                    const updated = applyRigidToReference(rigid, frame);
+                    if (!updated || lastSvgPoints.some(p=>!project(updated,p.x,p.y))) {
+                        throw new Error("Could not compute reliable rigid mapping.");
+                    }
+                    // Ignore subpixel-scale jitter if the predicted overlay is
+                    // nearly identical to the currently displayed overlay.
+                    const candidatePoints = reference.cameraPoints.map(p=>{
+                        const sx=frame.signature.width/frame.width, sy=frame.signature.height/frame.height;
+                        const adjusted=rigid.transform({x:p.x/sx,y:p.y/sy});
+                        return {x:adjusted.x*sx,y:adjusted.y*sy};
+                    });
+                    if (H && lastCameraPoints?.length===4 &&
+                        Math.max(...candidatePoints.map((p,i)=>distance(p,lastCameraPoints[i]))) < 5) {
+                        report(`Alignment stable; no update needed (${scores.map(s=>s.toFixed(2)).join(" / ")} similarity).`,"good");
+                        return;
+                    }
+                    displayProjection(updated,candidatePoints,lastSvgPoints);
+                    saveState();
+                    report(`Rigid auto-aligned (${scores.map(s=>s.toFixed(2)).join(" / ")} similarity, ${rigid.rms.toFixed(1)} px match error at ${frame.width}px). Inspect electrodes and recapture EMPTY background.`,"good");
+                } catch (error) {report(`Auto calibration stopped: ${error.message}`, "warning");}
+                finally {autoButton.disabled = !reference;}
+            }, 0));
+        });
+
+        precisionButton.addEventListener("click", () => {
+            precisionButton.disabled = true;
+            report("Finding chip position and checking electrode edges...");
+            requestAnimationFrame(() => setTimeout(() => {
+                try {coarseForPrecision();precisionRegistration();}
+                catch(error) {
+                    window.ewodCalibrationReady = false;
+                    window.ewodAlignmentQuality = {passed:false,reason:error.message};
+                    report(`Precision check stopped: ${error.message}`,"warning");
+                } finally {precisionButton.disabled = !reference;}
+            },0));
+        });
+
+        resetButton.addEventListener("click", () => {
+            adjustSession = null;
+            localStorage.removeItem(STORAGE_KEY);
+            reference = null;
+            H = null;
+            lastCameraPoints = null;
+            lastSvgPoints = null;
+            window.ewodHomography = null;
+            window.ewodProject = null;
+            window.ewodCalibrationViewSignature = null;
+            document.getElementById("ewod-auto-calibration-preview")?.remove();
+            autoButton.disabled = true;
+            precisionButton.disabled = true;
+            window.ewodCalibrationReady = false;
+            window.ewodAlignmentQuality = {passed:false,reason:"Calibration cleared"};
+            refreshAdjustButtons();
+            report("Saved calibration cleared. Start with Calibrate 4 Points.");
+        });
+
+        // Any camera view change invalidates the geometric correspondence.
+        const zoomControl = document.getElementById("camera-zoom");
+        zoomControl?.addEventListener("input", () => {
+            if (adjustSession) {adjustSession = null;refreshAdjustButtons();}
+            if (H) {
+                document.getElementById("ewod-auto-calibration-preview")?.remove();
+                window.ewodHomography = null;
+                window.ewodProject = null;
+                window.ewodCalibrationReady = false;
+                report("Zoom changed: saved alignment no longer valid. Restore reference zoom/pan or recalibrate.", "warning");
+            }
+        });
+        document.querySelectorAll(".camera-pan-controls button").forEach(button => {
+            button.addEventListener("click", () => {
+                if (adjustSession) {adjustSession = null;refreshAdjustButtons();}
+                if (H) {
+                    document.getElementById("ewod-auto-calibration-preview")?.remove();
+                    window.ewodHomography = null;
+                    window.ewodProject = null;
+                    window.ewodCalibrationReady = false;
+                    report("Pan changed: restore previous view or recalibrate.", "warning");
+                }
+            });
+        });
+
+        function onVideoChanged() {
+            if (adjustSession && !sameView(adjustSession.signature,transformSignature())) {
+                adjustSession = null;
+                refreshAdjustButtons();
+            }
+            // The reference variable starts null after a refresh even when
+            // localStorage still contains a valid saved calibration.
+            if (!reference && video.videoWidth) restore();
+            if (reference && !sameView(reference.signature, transformSignature())) {
+                document.getElementById("ewod-auto-calibration-preview")?.remove();
+                window.ewodHomography = null;
+                window.ewodProject = null;
+                window.ewodCalibrationReady = false;
+                report("Camera/view changed. Restore original webcam, resolution, zoom and pan, or recalibrate.", "warning");
+            }
+            if (reference && !H) restore();
+        }
+        if (video.readyState >= 2 && video.videoWidth) restore();
+        video.addEventListener("loadedmetadata", onVideoChanged);
+        // Browser camera tracks may receive their name/settings *after*
+        // loadedmetadata. Retry once playback actually begins.
+        video.addEventListener("loadeddata", onVideoChanged);
+        video.addEventListener("playing", () => {
+            requestAnimationFrame(onVideoChanged);
+            setTimeout(onVideoChanged, 400);
+        });
+        refreshAdjustButtons();
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+    } else init();
+})();

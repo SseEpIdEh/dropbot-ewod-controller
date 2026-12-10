@@ -1,0 +1,21 @@
+{
+  "ito_placement_id": "",
+  "volumes_ul": "2.5",
+  "initial_placement_channel": "78",
+  "surface_liquid": "DI water",
+  "lighting": "room light, fixed camera position",
+  "camera_name": "HD Pro Webcam C920 (046d:0892)",
+  "notes": "",
+  "image_file": "images/20261027T005601_541Z_6d80a8.png",
+  "captured_utc": "2026-10-27T00:56:01.541624+00:00",
+  "session_id": "S20261026_A",
+  "trial_id": "T04",
+  "ito_glass": "no",
+  "condition": "empty",
+  "droplet_count": 0,
+  "camera_width_px": 1920,
+  "camera_height_px": 1080,
+  "camera_fps_reported": 30,
+  "format": "PNG (unannotated full raw video frame)",
+  "label_status": "unlabeled"
+}
