@@ -414,8 +414,13 @@
         <section class="card" id="phase1-panel">
 
             <h2>
-                Phase 1 experiment: two-sensor check
+                Sensor-checked run (Phase 1)
             </h2>
+            <p class="p1-hint p1-about">
+                One droplet follows a path. The camera or the capacitance must confirm
+                each move before the next one starts. For your own multi-pad steps
+                (split, merge, dispense) use <b>Manual protocol</b> on the left.
+            </p>
 
             <style>
                 #phase1-panel label {display:inline-block;margin:3px 12px 3px 0;font-size:15px;}
@@ -439,22 +444,18 @@
 
             <div id="p1-vision" class="p1-warn">Camera coverage: checking…</div>
 
-            <h3>1. Calibrate one electrode (only this electrode is switched on)</h3>
+            <h3>Step 1 — Calibrate one pad (only this pad is switched on)</h3>
             <label>Channel <input id="p1-channel" type="number" value="94" min="0" max="119"></label>
             <label>Voltage <input id="p1-voltage" type="number" value="140" min="10" max="145"></label>
             <label>Frequency <input id="p1-frequency" type="number" value="10000" min="100" max="10000"></label>
             <br>
             <button id="p1-cal-empty" type="button">Measure EMPTY</button>
-            <button id="p1-cal-partial" type="button">Measure PARTIAL</button>
             <button id="p1-cal-full" type="button">Measure FULL</button>
             <button id="p1-meter-test" type="button">Test DropBot meter (no electrode on)</button>
             <button id="p1-cal-clear" type="button">Delete all measurements</button>
             <p class="p1-hint">
                 Empty: keep every droplet at least two electrodes away.
                 Full: droplet sitting on the electrode.
-                Partial: use a smaller droplet that covers only part of it
-                (a full-size droplet is pulled fully on as soon as the
-                electrode is switched on).
             </p>
             <div class="p1-scroll">
                 <table id="p1-cal-table">
@@ -463,16 +464,20 @@
                 </table>
             </div>
 
-            <h3>2. Run</h3>
+            <h3>Step 2 — Choose the path</h3>
             <label>Controller
                 <select id="p1-controller">
                     <option value="vision">Vision only</option>
                     <option value="capacitance">Capacitance only</option>
-                    <option value="fusion_or">Yes/no fusion (either sensor)</option>
-                    <option value="fusion_and">Yes/no fusion (both sensors)</option>
-                    <option value="gated" selected>Uncertainty-gated recovery</option>
                 </select>
             </label>
+            <br>
+            <label>Path (channels, first = where the droplet is now)
+                <input id="p1-path" type="text" placeholder="94, 28, 33"></label>
+            <label>Laps <input id="p1-laps" type="number" value="1" min="1" max="50"></label>
+            <br>
+            <details id="p1-more">
+                <summary style="cursor:pointer;font-size:15px;margin:6px 0;">More settings (case, timing, thresholds)</summary>
             <label>Case
                 <select id="p1-case">
                     <option value="normal">normal</option>
@@ -482,27 +487,21 @@
                     <option value="other">other</option>
                 </select>
             </label>
-            <br>
-            <label>Path (channels, first = where the droplet is now)
-                <input id="p1-path" type="text" placeholder="94, 28, 33"></label>
-            <label>Laps <input id="p1-laps" type="number" value="1" min="1" max="50"></label>
-            <br>
             <label>Min time (s) <input id="p1-min" type="number" value="0.2" step="0.1" min="0"></label>
             <label>Max time (s) <input id="p1-max" type="number" value="3" step="0.5" min="0.5" max="30"></label>
             <label>Capacitance yes at (%) <input id="p1-cap-thr" type="number" value="80" min="1" max="150"></label>
             <label>Vision yes at (%) <input id="p1-vis-thr" type="number" value="80" min="1" max="150"></label>
+            </details>
             <br>
-            <h3>Run conditions (saved with every run)</h3>
+            <h3>Step 3 — Describe this run (saved with it)</h3>
             <label>Run label (goes in the folder name)
-                <input id="p1-label" type="text" maxlength="32" placeholder="mylar6-gap02"></label>
+                <input id="p1-label" type="text" maxlength="32"></label>
             <label>Gap (mm) <input id="p1-gap" type="number" value="0.2" step="0.05" min="0.05" max="1"></label>
-            <label>Droplet volume (µL) <input id="p1-volume" type="number" step="0.1" min="0" placeholder="0.6"></label>
-            <label>Room temperature (°C) <input id="p1-roomtemp" type="number" step="0.5" placeholder="22"></label>
+            <label>Droplet volume(s) (µL) <input id="p1-volume" type="text" size="14" title="One size, or several separated by commas"></label>
             <br>
             <label>Film <input id="p1-film" type="text" list="p1-film-list" value="Saran wrap 12 um"></label>
             <datalist id="p1-film-list">
-                <option value="Saran wrap 12 um"><option value="Mylar 6 um"><option value="Mylar 3.6 um">
-                <option value="Polypropylene 4 um"><option value="Kapton 7.5 um">
+                <option value="Saran wrap 12 um">
             </datalist>
             <label>Liquid <input id="p1-liquid" type="text" list="p1-liquid-list" value="DI water"></label>
             <datalist id="p1-liquid-list">
@@ -511,7 +510,6 @@
             </datalist>
             <br>
             <label>Oil <input id="p1-oil" type="text" size="38" value="0.5 cSt silicone, 5 uL under + 10 uL on top"></label>
-            <label>Top plate <input id="p1-topplate" type="text" value="ITO glass + FluoroPel"></label>
             <br>
             <input id="p1-assembled" type="hidden" value="">
             <button id="p1-assembled-now" type="button">New assembly now</button>
@@ -524,11 +522,7 @@
             <label>Notes <input id="p1-notes" type="text" placeholder="anything unusual"></label>
             <label><input id="p1-record" type="checkbox" checked> Record video</label>
             <br>
-            <label><input id="p1-github-auto" type="checkbox" checked> Save each run to GitHub when it ends</label>
-            <button id="p1-github-save" type="button">Save last run to GitHub</button>
-            <button id="p1-github-code" type="button">Save code update to GitHub</button>
-            <div id="p1-github-status" class="p1-hint">Not saved to GitHub yet.</div>
-            <br>
+            <h3>Step 4 — Start</h3>
             <button id="p1-start" type="button">Start run</button>
             <button id="p1-stop" type="button">STOP (all electrodes off)</button>
             <div id="p1-status" class="p1-hint">Idle.</div>
@@ -544,6 +538,13 @@
                     <tbody></tbody>
                 </table>
             </div>
+
+            <h3>Saving</h3>
+            <label><input id="p1-github-auto" type="checkbox" checked> Save each run to GitHub when it ends</label>
+            <button id="p1-github-save" type="button">Save last run to GitHub</button>
+            <button id="p1-github-code" type="button">Save code update to GitHub</button>
+            <div id="p1-github-status" class="p1-hint">Not saved to GitHub yet.</div>
+
 
         </section>
 

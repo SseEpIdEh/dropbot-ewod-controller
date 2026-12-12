@@ -27,6 +27,30 @@
         }
         body:not(.ewod-show-old-vision) .ewod-old-vision {display:none!important;}
         #ewod-old-vision-toggle {margin-top:10px; font-size:13px;}
+        .vision-controls > .vision-title {cursor:pointer; user-select:none;}
+        .vision-controls > .vision-title::before {content:"▾ ";}
+        .vision-controls.ewod-collapsed > .vision-title::before {content:"▸ ";}
+        .vision-controls.ewod-collapsed > .vision-title::after {
+            content:"  (click to open)"; font-weight:400; font-size:13px; color:#555;
+        }
+        .vision-controls.ewod-collapsed > :not(.vision-title) {display:none!important;}
+        .ewod-fold-title {cursor:pointer; user-select:none;}
+        .ewod-fold-title::before {content:"▾ "; font-size:.8em;}
+        .ewod-card-folded > .ewod-fold-title::before {content:"▸ ";}
+        .ewod-card-folded > :not(.ewod-fold-title) {display:none!important;}
+        .ewod-card-folded {min-height:0!important; height:auto!important; resize:none!important;}
+        .ewod-about {font-size:14px; color:#333; margin:2px 0 10px; line-height:1.4;}
+        .protocol-panel h3.ewod-group {font-size:15px; margin:14px 0 6px; color:#1a3a6b;}
+        .protocol-panel details.ewod-arrival {margin:8px 0; padding:6px 10px;
+            border:1px solid #d0d7e2; border-radius:8px; background:#f8fafc;}
+        .protocol-panel details.ewod-arrival > summary {cursor:pointer; font-size:14px; font-weight:600;}
+        /* channel numbers on the pads: white with a dark edge, readable on
+           blue, yellow and light pads alike */
+        .electrode-id-label {
+            fill:#fff!important; stroke:#000; stroke-width:0.55px;
+            paint-order:stroke fill; stroke-linejoin:round;
+            font-size:2.6px!important; font-weight:800!important;
+        }
         #ewod-view-divider {
             align-self:stretch; cursor:col-resize; border-radius:4px;
             background:#d0d7e2; margin:0 4px; min-height:200px; touch-action:none;
@@ -34,19 +58,22 @@
         #ewod-view-divider:hover, body.ewod-dragging-view #ewod-view-divider {background:#6478ad;}
         body.ewod-dragging-view {cursor:col-resize!important; user-select:none!important;}
         #ewod-view-row .camera-container {
-            overflow:hidden; position:relative; cursor:crosshair;
-            max-height:none; width:100%;
+            cursor:crosshair; max-height:none; width:100%;
         }
+        #ewod-view-row .ewod-zoom-viewport {overflow:hidden; position:relative;}
         #ewod-view-row .camera-container video,
         #ewod-view-row .camera-container .vision-stage {max-width:100%; width:100%;}
         #ewod-view-row .svg-wrapper svg {max-width:100%; height:auto;}
-        #ewod-view-zoom-bar {
+        .ewod-view-zoom-bar {
             display:flex; flex-wrap:wrap; gap:8px; align-items:center;
             margin:6px 0; font-size:14px;
         }
-        #ewod-view-zoom-bar button {min-width:34px;}
-        #ewod-view-zoom-bar .hint {color:#444;}
+        .ewod-view-zoom-bar button {min-width:34px;}
+        .ewod-view-zoom-bar .hint {color:#444;}
         .capacitance-panel {display:none!important;}
+        /* not used any more; hidden, not removed, because other parts of
+           the page still write their numbers into these boxes */
+        .measurements-panel, .graph-panel {display:none!important;}
         @media(max-width:900px) {
             #ewod-view-row {grid-template-columns:minmax(0,1fr);}
             #ewod-view-divider {display:none;}
@@ -62,6 +89,86 @@
             const title = (box.querySelector("summary") || {}).textContent || "";
             if (OLD_TITLES.some(t => title.trim().startsWith(t))) box.classList.add("ewod-old-vision");
         }
+    }
+
+    // ---- 4. the vision settings box folds away ------------------------------
+    function foldVision() {
+        const box = document.querySelector(".vision-controls");
+        const title = box && box.querySelector(":scope > .vision-title");
+        if (!box || !title || box.dataset.ewodFold) return;
+        box.dataset.ewodFold = "1";
+        const KEY = "ewod.view.visionOpen";
+        let open = false;
+        try { open = localStorage.getItem(KEY) === "1"; } catch (error) { /* closed */ }
+        box.classList.toggle("ewod-collapsed", !open);
+        title.title = "Click to show or hide the vision settings";
+        title.addEventListener("click", () => {
+            const closed = box.classList.toggle("ewod-collapsed");
+            try { localStorage.setItem(KEY, closed ? "0" : "1"); } catch (error) { /* not saved */ }
+        });
+    }
+
+    // ---- 5. the two ways to run: clear names, and they fold away ----------
+    function foldable(card, key) {
+        const title = card && card.querySelector(":scope > h2");
+        if (!title || title.classList.contains("ewod-fold-title")) return;
+        title.classList.add("ewod-fold-title");
+        title.title = "Click to fold or open this box";
+        const KEY = "ewod.view.folded." + key;
+        let folded = false;
+        try { folded = localStorage.getItem(KEY) === "1"; } catch (error) { /* open */ }
+        card.classList.toggle("ewod-card-folded", folded);
+        title.addEventListener("click", () => {
+            const now = card.classList.toggle("ewod-card-folded");
+            if (now) card.style.height = "";
+            try { localStorage.setItem(KEY, now ? "1" : "0"); } catch (error) { /* not saved */ }
+        });
+    }
+
+    function tidyProtocol() {
+        const card = document.querySelector(".protocol-panel");
+        if (!card || card.dataset.ewodTidy) return;
+        card.dataset.ewodTidy = "1";
+        const title = card.querySelector(":scope > h2");
+        if (title) title.textContent = "Manual protocol";
+        const about = document.createElement("p");
+        about.className = "ewod-about";
+        about.innerHTML = "You decide which pads switch on at each step. Use this for split, " +
+            "merge and dispense. <b>How:</b> 1) click the pads on the chip drawing, " +
+            "2) set the time and voltage, 3) press <b>Add Current Selection</b>. Repeat, then press Play.";
+        if (title) title.after(about);
+
+        const heading = text => {
+            const h = document.createElement("h3");
+            h.className = "ewod-group"; h.textContent = text; return h;
+        };
+        const inputs = card.querySelector(".protocol-inputs");
+        const actions = card.querySelectorAll(".protocol-actions");
+        const navigation = card.querySelector(".protocol-navigation");
+        const table = card.querySelector(".protocol-table-wrapper");
+        if (inputs) inputs.before(heading("A. Settings for the next step"));
+
+        // arrival rules are optional: keep them together, folded
+        const rule = document.getElementById("step-done-rule");
+        if (inputs && rule && actions.length >= 2) {
+            const box = document.createElement("details");
+            box.className = "ewod-arrival";
+            const summary = document.createElement("summary");
+            summary.textContent = "Arrival options (optional): end a step as soon as the droplet arrives";
+            const inner = document.createElement("div");
+            inner.className = inputs.className;
+            for (const id of ["step-done-rule", "step-min-time", "step-arrival-level"]) {
+                const label = document.getElementById(id) && document.getElementById(id).closest("label");
+                if (label) inner.appendChild(label);
+            }
+            box.append(summary, inner, actions[0]);      // actions[0] = the two arrival calibration buttons
+            box.open = rule.value !== "fixed";
+            inputs.after(box);
+        }
+        const build = actions.length >= 2 ? actions[1] : actions[0];
+        if (build) build.before(heading("B. Build the list of steps"));
+        if (navigation) navigation.before(heading("C. Play"));
+        if (table) table.before(heading("Steps"));
     }
 
     // ---- 1. two columns ---------------------------------------------------
@@ -101,9 +208,12 @@
         // the old two columns are empty now
         if (!main.querySelector(".card")) main.style.setProperty("display", "none", "important");
 
-        markOldVision();
-        setTimeout(markOldVision, 1000);
-        setTimeout(markOldVision, 4000);
+        tidyProtocol();
+        foldable(document.querySelector(".protocol-panel"), "protocol");
+        foldable(document.querySelector("#phase1-panel"), "phase1");
+        markOldVision(); foldVision();
+        setTimeout(() => { markOldVision(); foldVision(); }, 1000);
+        setTimeout(() => { markOldVision(); foldVision(); }, 4000);
         const toggle = document.createElement("button");
         toggle.type = "button";
         toggle.id = "ewod-old-vision-toggle";
@@ -147,40 +257,48 @@
         divider.addEventListener("pointerup", endDrag);
         divider.addEventListener("pointercancel", endDrag);
 
-        magnifier(camera);
+        magnifier(camera.querySelector(".camera-container"),
+            box => box.querySelector(".vision-stage") || box.querySelector("video"),
+            "This does not change what the vision sees.");
+        magnifier(chip.querySelector(".svg-wrapper"),
+            box => box.querySelector("svg"),
+            "Clicking a pad still works when zoomed.");
     }
 
     // ---- 2. magnifier: zoom where the mouse points ------------------------
-    function magnifier(cameraCard) {
-        const viewport = cameraCard.querySelector(".camera-container");
+    function magnifier(viewport, findContent, note) {
         if (!viewport) return;
-        const content = () => viewport.querySelector(".vision-stage") ||
-            viewport.querySelector("video");
-        let scale = 1, tx = 0, ty = 0;
+        const content = () => findContent(viewport);
+        let scale = 1, tx = 0, ty = 0, applied = 1;
+        viewport.classList.add("ewod-zoom-viewport");
 
         const bar = document.createElement("div");
-        bar.id = "ewod-view-zoom-bar";
+        bar.className = "ewod-view-zoom-bar";
         bar.innerHTML = `
             <strong>View</strong>
             <button type="button" data-zoom="out" title="Zoom out">−</button>
             <button type="button" data-zoom="in" title="Zoom in">+</button>
             <button type="button" data-zoom="fit" title="Show the whole picture">Fit</button>
-            <span id="ewod-view-zoom-value">1.0×</span>
+            <span class="ewod-view-zoom-value">1.0×</span>
             <span class="hint">Pinch, or hold ⌘ / Ctrl and scroll, to zoom where the mouse points.
-                When zoomed, scroll or hold Shift and drag to move. This does not change what the vision sees.</span>`;
+                When zoomed, scroll or hold Shift and drag to move. ${note}</span>`;
         viewport.parentElement.insertBefore(bar, viewport);
-        const label = bar.querySelector("#ewod-view-zoom-value");
+        const label = bar.querySelector(".ewod-view-zoom-value");
 
         function apply() {
             const node = content();
             if (!node) return;
             const maxX = 0, maxY = 0;
-            const minX = Math.min(0, viewport.clientWidth - node.offsetWidth * scale);
-            const minY = Math.min(0, viewport.clientHeight - node.offsetHeight * scale);
+            // size of the picture before any magnifying (works for <svg> too)
+            const shown = node.getBoundingClientRect();
+            const baseW = shown.width / applied, baseH = shown.height / applied;
+            const minX = Math.min(0, viewport.clientWidth - baseW * scale);
+            const minY = Math.min(0, viewport.clientHeight - baseH * scale);
             tx = Math.max(minX, Math.min(maxX, tx));
             ty = Math.max(minY, Math.min(maxY, ty));
             node.style.transformOrigin = scale === 1 ? "" : "0 0";
             node.style.transform = scale === 1 ? "" : `translate(${tx}px,${ty}px) scale(${scale})`;
+            applied = scale;
             label.textContent = scale.toFixed(1) + "×";
         }
 

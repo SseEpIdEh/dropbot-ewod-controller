@@ -148,7 +148,7 @@
         }
         refreshCalibration();
     }
-    for (const state of ["empty", "partial", "full"]) {
+    for (const state of ["empty", "full"]) {
         $(`p1-cal-${state}`).addEventListener("click", () => calibrate(state));
     }
 
@@ -239,6 +239,8 @@
                 if (!(box.id in form)) continue;
                 if (box.type === "checkbox") box.checked = Boolean(form[box.id]);
                 else box.value = form[box.id];
+                // a remembered choice that is no longer in a list: use the first
+                if (box.tagName === "SELECT" && box.selectedIndex < 0) box.selectedIndex = 0;
             }
         } catch (error) { /* first use: nothing stored yet */ }
         showAssemblyAge();
@@ -274,12 +276,10 @@
         const minutes = assemblyMinutes();
         return {
             gap_mm: numberOrNull("p1-gap"),
-            droplet_volume_ul: numberOrNull("p1-volume"),
-            room_temp_c: numberOrNull("p1-roomtemp"),
+            droplet_volume_ul: $("p1-volume").value.trim() || null,   // one size or several
             film: $("p1-film").value,
             liquid: $("p1-liquid").value,
             oil: $("p1-oil").value,
-            top_plate: $("p1-topplate").value,
             assembled_at: $("p1-assembled").value || null,
             minutes_since_assembly: minutes === null ? null : Math.round(minutes * 10) / 10
         };
