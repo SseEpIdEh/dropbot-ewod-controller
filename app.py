@@ -17,6 +17,13 @@ dropbot_proxy = None
 app.register_blueprint(
     create_runner(lambda: dropbot_proxy)
 )
+
+# Phase 1 experiment: two-sensor confirmation, recovery, per-run logs
+# (phase1.py).
+from phase1 import create_phase1
+app.register_blueprint(
+    create_phase1(lambda: dropbot_proxy)
+)
 @app.route("/")
 def index():
     svg_path = Path(app.root_path) / "static" / "chip" / "ewod-chip.svg"

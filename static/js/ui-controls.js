@@ -4008,6 +4008,20 @@ function renderReadOnlyOccupancy(mask,width,height,roi,alignment,differenceMap,t
             // EWOD V4.8 ITO DIAGNOSTICS EXTENSION — end preview hook
 
 
+            // PHASE 1: publish, for every electrode, the fraction of its
+            // pixels that differ from the empty-chip picture. Read-only;
+            // static/js/phase1.js sends it to the server.
+            if(scoreMaskCache?.electrodes?.length){
+                const byChannel={};
+                for(const e of scoreMaskCache.electrodes){
+                    if(e.channel==="")continue;
+                    let changed=0;
+                    for(const index of e.pixels)if(mask[index])changed++;
+                    byChannel[e.channel]=changed/e.pixels.length;
+                }
+                window.ewodElectrodeCoverage={byChannel,wallMs:Date.now()};
+            }
+
             // Multi-region / multi-electrode diagnostic is deliberately
             // preview-only. Verified tracking and actuation are untouched.
             if(visionPreviewMode) {

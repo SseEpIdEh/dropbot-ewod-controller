@@ -1,0 +1,16 @@
+{
+  "_about": "Limits the server checks for every command. Edit and restart the server. Keys starting with _ are notes.",
+  "max_voltage_vrms": 145.0,
+  "min_voltage_vrms": 10.0,
+  "default_voltage_vrms": 140.0,
+  "min_frequency_hz": 100.0,
+  "max_frequency_hz": 10000.0,
+  "default_frequency_hz": 10000.0,
+  "max_electrodes_on": 12,
+  "default_hold_s": 10.0,
+  "max_hold_s": 120.0,
+  "min_pulse_ms": 5.0,
+  "max_pulse_ms": 2000.0,
+  "max_pulse_count": 50,
+  "blocked_electrodes": []
+}
